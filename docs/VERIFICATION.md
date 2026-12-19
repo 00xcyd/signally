@@ -276,4 +276,4 @@ the Sponsor link; it removes the Learn section.
   commit `09cd309f9dc30c5290186b26d9bd668e5bf07422`, with AuthorName/AuthorEmail
 - GitHub repository description, homepage (GitHub Sponsors), and topics
   refreshed; `.github/FUNDING.yml` added
-- IzzyOnDroid submission: pending (tracked separately from the GitHub release)
+- IzzyOnDroid submission: pending — the tracker moved to Codeberg (no credentials in this environment); ready-to-paste request is in `docs/izzyondroid-request.md` with the link to open it

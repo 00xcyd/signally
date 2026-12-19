@@ -81,6 +81,7 @@ permission-by-permission details.
 - [Security policy](SECURITY.md)
 - [Verification log](docs/VERIFICATION.md)
 - [F-Droid metadata template](docs/fdroiddata-entry.yml)
+- [IzzyOnDroid inclusion request](docs/izzyondroid-request.md)
 
 ## Support the project
 
