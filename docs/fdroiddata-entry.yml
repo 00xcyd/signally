@@ -23,7 +23,7 @@ Repo: https://github.com/00xcyd/signally.git
 Builds:
   - versionName: 1.1.1
     versionCode: 4
-    commit: PENDING_RELEASE_COMMIT
+    commit: 1f0a883bdad8a80b1baad79c851d1e2da7bd7fae
     # settings.gradle.kts is at the repository root.
     gradle:
       - yes

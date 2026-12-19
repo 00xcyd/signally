@@ -428,7 +428,13 @@ data to synthetic Accra coordinates.
   read "Near Accra Mall, Accra", open Map → Satellite/Terrain to see the
   Greater Accra mosaics, and recapture the 3D/Satellite/Terrain screenshots.
 
-## Publishing
+## v1.1.1 publishing
 
-- Release commit / tag target: `COMMIT_PLACEHOLDER`
+- Release commit / tag target: `1f0a883bdad8a80b1baad79c851d1e2da7bd7fae`
+  (tag `v1.1.1`)
 - GitHub release: <https://github.com/00xcyd/signally/releases/tag/v1.1.1>
+  with `signally-1.1.1.apk` (4,893,491 bytes) and
+  `signally-1.1.1.apk.sha256`
+- `docs/fdroiddata-entry.yml` updated to version 1.1.1 (`versionCode` 4),
+  commit `1f0a883bdad8a80b1baad79c851d1e2da7bd7fae`
+- IzzyOnDroid request updated to 1.1.1 (`docs/izzyondroid-request.md`)
