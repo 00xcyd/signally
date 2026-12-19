@@ -30,7 +30,8 @@ when location services are off.
 - **Scan cell** — runs a cell scan and shows the serving and neighbouring
   cells (network type, MCC/MNC, LAC/TAC, cell identity/PCI, signal, and
   registered/neighbour state). Located cell towers also show their area, for
-  example "Near Ikeja City Mall, Lagos".
+  example "Near Accra Mall, Accra", "Near Osu, Accra" or "Near Ikeja City Mall,
+  Lagos".
 - **Map** — opens the offline map of located observations.
 - **Export** — opens the export chooser.
 - **Background logging** — the card with the switch. It shows the current
@@ -63,8 +64,10 @@ shows **Randomized / private MAC** instead of guessing a vendor.
 For each located cell observation Signally looks up the nearest landmark (mall,
 market, university, stadium, airport, attraction), neighbourhood, or city in a
 compact offline table (built from OpenStreetMap and GeoNames data) and shows a
-label such as **Near Ikeja City Mall, Lagos**, **Near Victoria Island, Lagos**,
-or **Near Shomolu, Lagos**. The label appears in the cell card subtitle, in the
+label such as **Near Accra Mall, Accra**, **Near Airport Residential Area,
+Accra**, **Near University of Ghana, Accra**, **Near Ikeja City Mall, Lagos**
+or **Near Shomolu, Lagos**. The table has global cities plus detailed Ghana and
+Nigeria coverage. The label appears in the cell card subtitle, in the
 expanded **Area** row, on the map's selection card, and as the `area` field in
 background log entries. Cells without a location fix show "No location fix" and
 have no area.
@@ -78,12 +81,12 @@ access. Choose a view with the pills below the map header:
 - **3D** — perspective view with a tilted horizon, projected grid and 3D pins.
   Drag with one finger to pan, pinch to zoom, and twist with two fingers to
   rotate; the compass shows north.
-- **Satellite** — bundled NASA Blue Marble world imagery plus a NASA Landsat
-  mosaic for the Lagos region. Entering the mode zooms out to a regional view
-  (about 28 km across) so the imagery is visible; pinch to zoom in (down to a
-  6 km span) or out for wider context.
-- **Terrain** — bundled NASA ASTER GDEM shaded relief (world + Lagos mosaic)
-  with the same regional zoom behaviour.
+- **Satellite** — bundled NASA Blue Marble world imagery plus NASA Landsat
+  mosaics for the Greater Accra (Ghana) and Lagos (Nigeria) regions. Entering
+  the mode zooms out to a regional view (about 28 km across) so the imagery is
+  visible; pinch to zoom in (down to a 6 km span) or out for wider context.
+- **Terrain** — bundled NASA ASTER GDEM shaded relief (world + Greater Accra
+  and Lagos mosaics) with the same regional zoom behaviour.
 
 Map controls and pins:
 
@@ -107,8 +110,9 @@ Map controls and pins:
 
 Bundled imagery coverage: the world rasters are low-resolution overviews;
 higher-detail mosaics (NASA Landsat true colour and ASTER shaded relief) cover
-the Lagos region (approximately 2.72°E–4.04°E, 6.14°N–7.01°N). Outside that
-region, satellite and terrain show the world overview.
+Greater Accra, Ghana (approximately 0.62°W–0.26°E, 5.27°N–5.88°N) and Lagos,
+Nigeria (approximately 2.72°E–4.04°E, 6.14°N–7.01°N). Outside those regions,
+Satellite and Terrain show the world overview.
 
 If no fix is available the map shows a no-fix message and existing located pins
 still display. Readings scanned without a fix are never pinned to a guessed

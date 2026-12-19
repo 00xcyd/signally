@@ -1,0 +1,6 @@
+Version 1.1.1
+
+• Ghana data: Greater Accra satellite and terrain mosaics (NASA Landsat + ASTER)
+• Ghana area labels: Near Accra Mall, Near Osu, Near Airport Residential Area, Near University of Ghana and more
+• Nigeria data kept for Lagos
+• Demo data now uses synthetic Accra coordinates

@@ -607,8 +607,8 @@ class MainActivity : AppCompatActivity() {
                 rssi = -48,
                 security = "WPA2",
                 flags = "",
-                latitude = 6.52410,
-                longitude = 3.37950,
+                latitude = 5.62240,
+                longitude = -0.17300,
                 accuracyM = 8f
             ),
             Observation(
@@ -623,8 +623,8 @@ class MainActivity : AppCompatActivity() {
                 rssi = -67,
                 security = "WPA2",
                 flags = "WPS TKIP",
-                latitude = 6.52440,
-                longitude = 3.37920,
+                latitude = 5.62210,
+                longitude = -0.17340,
                 accuracyM = 12f
             ),
             Observation(
@@ -639,8 +639,8 @@ class MainActivity : AppCompatActivity() {
                 rssi = -78,
                 security = "Open",
                 flags = "OPEN",
-                latitude = 6.52380,
-                longitude = 3.37990,
+                latitude = 5.62180,
+                longitude = -0.17280,
                 accuracyM = 24f
             ),
             Observation(
@@ -655,8 +655,8 @@ class MainActivity : AppCompatActivity() {
                 network = "LTE",
                 rssi = -91,
                 registered = true,
-                latitude = 6.52410,
-                longitude = 3.37950,
+                latitude = 5.62220,
+                longitude = -0.17325,
                 accuracyM = 8f
             ),
             Observation(
@@ -671,8 +671,8 @@ class MainActivity : AppCompatActivity() {
                 network = "LTE",
                 rssi = -104,
                 registered = false,
-                latitude = 6.52395,
-                longitude = 3.37965,
+                latitude = 5.62195,
+                longitude = -0.17345,
                 accuracyM = 8f
             )
         )

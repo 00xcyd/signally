@@ -79,8 +79,10 @@ class SurveyMapView @JvmOverloads constructor(
     // Bundled raster basemaps (decoded lazily when a raster mode is used).
     private var satWorld: Bitmap? = null
     private var satLagos: Bitmap? = null
+    private var satGhana: Bitmap? = null
     private var terrainWorld: Bitmap? = null
     private var terrainLagos: Bitmap? = null
+    private var terrainGhana: Bitmap? = null
 
     // Device artwork for map pins (bundled locally).
     private var iconRouterGeneric: Bitmap? = null
@@ -667,11 +669,15 @@ class SurveyMapView @JvmOverloads constructor(
             ensureRasters()
             satWorld?.let { drawMercRaster(canvas, it, 0.0, 1.0, 0.0, 1.0) }
             satLagos?.let { drawMercRaster(canvas, it, LAGOS_X0, LAGOS_X1, LAGOS_Y0, LAGOS_Y1) }
+            satGhana?.let { drawMercRaster(canvas, it, GHANA_X0, GHANA_X1, GHANA_Y0, GHANA_Y1) }
         } else {
             ensureRasters()
             terrainWorld?.let { drawMercRaster(canvas, it, 0.0, 1.0, 0.0, 1.0) }
             terrainLagos?.let {
                 drawMercRaster(canvas, it, LAGOS_X0, LAGOS_X1, LAGOS_Y0, LAGOS_Y1)
+            }
+            terrainGhana?.let {
+                drawMercRaster(canvas, it, GHANA_X0, GHANA_X1, GHANA_Y0, GHANA_Y1)
             }
         }
         drawAccuracyFlat(canvas)
@@ -729,10 +735,12 @@ class SurveyMapView @JvmOverloads constructor(
             MapMode.SATELLITE -> {
                 if (satWorld == null) satWorld = loadRaster("sat_world.jpg")
                 if (satLagos == null) satLagos = loadRaster("sat_lagos.jpg")
+                if (satGhana == null) satGhana = loadRaster("sat_ghana.jpg")
             }
             MapMode.TERRAIN -> {
                 if (terrainWorld == null) terrainWorld = loadRaster("terrain_world.jpg")
                 if (terrainLagos == null) terrainLagos = loadRaster("terrain_lagos.jpg")
+                if (terrainGhana == null) terrainGhana = loadRaster("terrain_ghana.jpg")
             }
             else -> Unit
         }
@@ -1299,6 +1307,23 @@ class SurveyMapView @JvmOverloads constructor(
         }
         private val LAGOS_Y1: Double = run {
             val siny = sin(Math.toRadians(LAGOS_SOUTH))
+            0.5 - ln((1 + siny) / (1 - siny)) / (4 * PI)
+        }
+
+        // Bundled NASA Landsat / ASTER mosaic for the Greater Accra (Ghana)
+        // region. Tile range z12 x 2041..2050, y 1981..1987.
+        private const val GHANA_WEST = -0.615234375
+        private const val GHANA_EAST = 0.263671875
+        private const val GHANA_NORTH = 5.87833210967432
+        private const val GHANA_SOUTH = 5.266007882805496
+        private val GHANA_X0 = (GHANA_WEST + 180.0) / 360.0
+        private val GHANA_X1 = (GHANA_EAST + 180.0) / 360.0
+        private val GHANA_Y0: Double = run {
+            val siny = sin(Math.toRadians(GHANA_NORTH))
+            0.5 - ln((1 + siny) / (1 - siny)) / (4 * PI)
+        }
+        private val GHANA_Y1: Double = run {
+            val siny = sin(Math.toRadians(GHANA_SOUTH))
             0.5 - ln((1 + siny) / (1 - siny)) / (4 * PI)
         }
 

@@ -3,6 +3,31 @@
 All notable changes to Signally are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-19
+
+Ghana (Greater Accra) data and demo update. `versionCode` 4, `minSdk` 23,
+`targetSdk` 34.
+
+### Added
+
+- **Greater Accra regional mosaics** — bundled NASA Landsat WELD true-colour
+  satellite mosaic (`sat_ghana.jpg`) and NASA ASTER GDEM shaded relief
+  (`terrain_ghana.jpg`) at z12 for the Accra/Tema area (0.62°W–0.26°E,
+  5.27°N–5.88°N), so Satellite and Terrain views show real local detail in
+  Ghana. Existing Lagos (Nigeria) mosaics and world overviews remain.
+- **Ghana area table** — GeoNames populated places/POIs, OpenStreetMap Accra
+  neighbourhoods/landmarks (malls, markets, universities, stadiums, attractions)
+  and curated Accra landmarks added to the offline area table (now 14,119
+  entries). Labels now include "Near Accra Mall, Accra", "Near Airport
+  Residential Area, Accra", "Near Osu, Accra", "Near University of Ghana,
+  Accra", "Near Makola Market, Accra", etc.
+
+### Changed
+
+- Demo mode data now uses synthetic Accra (Accra Mall area) coordinates so
+  area labels and map screenshots reflect Ghana instead of Nigeria.
+- Attribution and notices updated for the Greater Accra and Lagos mosaics.
+
 ## [1.1.0] - 2026-12-19
 
 Interactive multi-view offline map and device artwork. `versionCode` 3,
@@ -98,6 +123,7 @@ Initial release: teal UI with expandable observation cards, animated scan
 progress, passive Wi-Fi and cell-tower scanning, weak-configuration flags, CSV
 export, and a built-in Learn section.
 
+[1.1.1]: https://github.com/00xcyd/signally/releases/tag/v1.1.1
 [1.1.0]: https://github.com/00xcyd/signally/releases/tag/v1.1.0
 [1.0.1]: https://github.com/00xcyd/signally/releases/tag/v1.0.1
 [1.0.0]: https://github.com/00xcyd/signally/releases/tag/v1.0.0

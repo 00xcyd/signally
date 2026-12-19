@@ -3,7 +3,9 @@ Signally offline area data notice
 The bundled area lookup table (areas.bin) is derived from:
 - GeoNames (https://www.geonames.org) — Creative Commons Attribution 4.0
 - OpenStreetMap contributors (https://www.openstreetmap.org/copyright) — ODbL 1.0
-- Natural Earth (not used in v1.0.1)
+
+It includes global cities plus populated places, neighbourhoods, landmarks and
+POIs for Ghana (including Greater Accra) and Nigeria (including Lagos).
 
 The bundled OUI vendor table (oui.tsv.gz.bin) is derived from the IEEE
 Standards Association MA-L registry, used under the terms of the IEEE MA-L

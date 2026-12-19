@@ -362,3 +362,73 @@ artwork on map pins, and numbered marker clusters.
   commit `3ab0a92bd98f798fd67e879513b791022fce53a2`
 - IzzyOnDroid request text updated to 1.1.0 in `docs/izzyondroid-request.md`
   (submission still pending: Codeberg credentials are not available here)
+
+---
+
+# v1.1.1 verification (2026-12-19)
+
+Version 1.1.1 (`versionCode` 4), `minSdk` 23, `targetSdk` 34. Adds Greater
+Accra (Ghana) area data and NASA satellite/terrain mosaics, and switches demo
+data to synthetic Accra coordinates.
+
+## Build and artifact
+
+- `./gradlew clean assembleRelease lintDebug` — `BUILD SUCCESSFUL`, 0 lint
+  errors/fatals.
+- Release APK: 4,893,491 bytes (4.7 MB); v1 (JAR) and v2 signatures verified;
+  signer certificate SHA-256
+  `4031ccc90b69b1d53b13b8686f242ea16189aea76b0a4be1f0cf74bb239703bb`.
+- SHA-256 of `signally-1.1.1.apk`:
+  `f4ee6d138dd2d16c0bf38771d4fdebc8a0d8a1921cd930d4102550c2c9c8ce3f`.
+- `aapt2 dump badging`: `versionCode='4' versionName='1.1.1'`; no `INTERNET`
+  permission.
+
+## Ghana data verification
+
+- **Area table** (`assets/areas.bin`, 14,119 entries, 337,469 bytes) rebuilt
+  with GeoNames GH populated places/POIs, OpenStreetMap Accra
+  suburbs/neighbourhoods/malls/markets/universities/stadiums/selected
+  attractions, and curated Accra landmarks. Lookup checked directly against the
+  shipped binary:
+  - Accra Mall → `Near Accra Mall, Accra`
+  - Airport Residential Area → `Near Airport Residential Area, Accra`
+  - Osu → `Near Osu, Accra`; Osu Castle → `Near Osu Castle, Accra`
+  - University of Ghana (Legon) → `Near University of Ghana, Accra`
+  - East Legon → `Near East Legon, Accra`
+  - Makola Market → `Near Makola Market, Accra`
+  - Labadi Beach → `Near Labadi Beach, Accra`
+  - Tema → `Near Tema, Accra`; Kumasi → `Near Kumasi`
+  - Lagos entries retained (Shomolu → `Near Shomolu, Lagos`, Ikeja City Mall →
+    `Near Ikeja City Mall, Lagos`).
+- **Imagery** — downloaded NASA GIBS z12 tiles for the Greater Accra bbox
+  0.62°W–0.26°E, 5.27°N–5.88°N (tile range x 2041..2050, y 1981..1987):
+  Landsat WELD annual true colour (70/70 tiles) and ASTER GDEM shaded relief
+  (70/70 tiles). Stitched to 1536×1075 JPEGs `sat_ghana.jpg` (277 KB) and
+  `terrain_ghana.jpg` (165 KB); previews confirm the Accra/Tema coastline,
+  lagoon/Volta area and relief hills. `SurveyMapView` draws the Ghana mosaic
+  over the world raster in Satellite and Terrain modes using normalized Web
+  Mercator bounds, alongside the existing Lagos mosaic.
+- **Demo mode** — synthetic observation coordinates moved to the Accra Mall
+  area (5.6224, -0.1730 etc.) so demo area labels show Accra rather than Lagos.
+- **Notices** — `AREA-NOTICE.txt` and `IMAGERY-NOTICE.txt` updated for Ghana
+  and Nigeria coverage.
+
+## Device verification status
+
+- The test tablet went to sleep and is PIN-locked (`mWakefulness=Asleep`, lock
+  screen PIN entry), so the 1.1.1 debug/release builds could not be launched or
+  screenshot-verified on-device during this update. The debug 1.1.1 build was
+  installed before the device locked (permissions granted); launching waited on
+  the lock screen.
+- Nigeria-specific demo screenshots (`ui-cells`, 3D/satellite/terrain, and
+  fastlane 3–5) were removed from docs and fastlane; the README/store now keeps
+  the country-neutral main screen and a 2D map capture until fresh Accra
+  captures can be taken on-device.
+- Next on-device pass: unlock the tablet, launch demo mode, confirm cell cards
+  read "Near Accra Mall, Accra", open Map → Satellite/Terrain to see the
+  Greater Accra mosaics, and recapture the 3D/Satellite/Terrain screenshots.
+
+## Publishing
+
+- Release commit / tag target: `COMMIT_PLACEHOLDER`
+- GitHub release: <https://github.com/00xcyd/signally/releases/tag/v1.1.1>

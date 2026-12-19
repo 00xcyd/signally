@@ -1,14 +1,16 @@
 Signally bundled offline imagery notice
 
-sat_world.jpg, sat_lagos.jpg
-  NASA Blue Marble Next Generation and NASA Landsat WELD Global Annual
-  (Corrected Reflectance True Color), retrieved via NASA EOSDIS GIBS.
-  Public domain (NASA Earth Science Data). Lagos region mosaic at z12.
+World overviews (sat_world.jpg, terrain_world.jpg)
+  NASA Blue Marble Next Generation and NASA ASTER GDEM Color Shaded Relief,
+  retrieved via NASA EOSDIS GIBS. Public domain / open data (ASTER GDEM is a
+  product of METI and NASA).
 
-terrain_world.jpg, terrain_lagos.jpg
-  NASA ASTER GDEM Color Shaded Relief, retrieved via NASA EOSDIS GIBS.
-  ASTER GDEM is a product of METI and NASA (public domain / open data).
-  Lagos region mosaic at z12.
+Regional mosaics at z12
+  - Greater Accra, Ghana: sat_ghana.jpg (Landsat WELD Corrected Reflectance
+    True Color Global Annual) and terrain_ghana.jpg (ASTER GDEM Color Shaded
+    Relief), retrieved via NASA EOSDIS GIBS.
+  - Lagos, Nigeria: sat_lagos.jpg (Landsat WELD) and terrain_lagos.jpg
+    (ASTER GDEM), retrieved via NASA EOSDIS GIBS.
 
 Device marker artwork (dev_router_generic.png, dev_router_huawei.png,
 dev_router_zte.png, dev_cell_tower.png) is original artwork drawn for Signally

@@ -8,13 +8,7 @@ trackers.
 
 ![Signally main screen](docs/ui-main.png)
 
-![Signally cell towers with area labels](docs/ui-cells.png)
-
-![Signally 3D map](docs/ui-map.png)
-
-![Signally satellite map](docs/ui-map-satellite.png)
-
-![Signally terrain map](docs/ui-map-terrain.png)
+![Signally 2D offline map](docs/ui-map.png)
 
 Tested on a `NoteBook10Pro` tablet running Android 8.1 (API 27, `armeabi-v7a`,
 2 GB RAM) and built with `minSdk 23` / `targetSdk 34`, so it also runs on
@@ -39,10 +33,11 @@ current Android releases.
   BSSID prefixes to vendors. Locally administered MACs are labelled
   "Randomized / private MAC".
 - **Area labels for cell towers** — each located cell tower gets a readable
-  area, e.g. "Near Ikeja City Mall, Lagos" or "Near Shomolu, Lagos", from a
-  bundled offline landmark/neighbourhood/city table (OpenStreetMap, GeoNames).
-  Shown on the cell card, in expanded details, on the map, and in background
-  logs.
+  area, e.g. "Near Accra Mall, Accra", "Near Osu, Accra", "Near Airport
+  Residential Area, Accra", "Near Ikeja City Mall, Lagos" or "Near Shomolu,
+  Lagos", from a bundled offline landmark/neighbourhood/city table
+  (OpenStreetMap, GeoNames; global cities plus Ghana and Nigeria detail). Shown
+  on the cell card, in expanded details, on the map, and in background logs.
 - **Expandable observation cards** — tap a card for every available field,
   including the vendor, coordinates, accuracy, and timestamp.
 - **Interactive offline map with 2D, 3D, satellite and terrain views** — all
@@ -51,9 +46,10 @@ current Android releases.
     zoom.
   - **3D** — perspective tilt with a vanishing horizon, grid and 3D device
     pins; drag with two fingers to rotate.
-  - **Satellite** — bundled NASA Blue Marble world imagery plus a NASA Landsat
-    mosaic for the Lagos region.
-  - **Terrain** — bundled NASA ASTER shaded relief (world + Lagos mosaic).
+  - **Satellite** — bundled NASA Blue Marble world imagery plus NASA Landsat
+    mosaics for the Greater Accra (Ghana) and Lagos (Nigeria) regions.
+  - **Terrain** — bundled NASA ASTER shaded relief (world + Greater Accra and
+    Lagos mosaics).
   - Pins show device artwork (generic router, Huawei router, ZTE router or cell
     tower) chosen from the OUI vendor; overlapping pins form a numbered cluster
     that zooms in when tapped. A "You" marker shows the device's own location.
@@ -150,7 +146,7 @@ written to `/sdcard/Android/data/org.signalscout.app/files/logs/`.
 
 - User-importable offline map packs (MBTiles / PMTiles) and Atlas-style vector
   tiles rendered locally, with no network permission or connection.
-- Higher-detail bundled imagery for regions beyond Lagos.
+- Higher-detail bundled imagery for regions beyond Greater Accra and Lagos.
 - Opt-in upload to OpenCellID, BeaconDB, or WiGLE with the user's own key.
 
 ## License
