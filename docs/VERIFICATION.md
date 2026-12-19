@@ -168,3 +168,99 @@ cell,2026-12-19T00:45:41Z,,,,,-109,,,620,1,60527,69611330,WCDMA,false,,,
 - `fastlane/metadata/android/en-US/{title,short_description,full_description}.txt`
 - `fastlane/metadata/android/en-US/changelogs/1.txt`
 - `LICENSE` (GPL-3.0)
+
+---
+
+# v1.0.1 verification (2026-12-19)
+
+Version 1.0.1 (`versionCode` 2), `minSdk` 23, `targetSdk` 34. This release adds
+the offline OUI vendor lookup, exports, offline map, background logging and log
+viewer, cell-tower area labels, the ARTEX-inspired redesign, the new logo, and
+the Sponsor link; it removes the Learn section.
+
+## Build and artifact
+
+- `./gradlew clean assembleRelease lintDebug` — `BUILD SUCCESSFUL`, 0 lint
+  errors/fatals.
+- Release APK: `app/build/outputs/apk/release/app-release.apk`, 3,630,904 bytes
+  (3.5 MB).
+- `apksigner verify`: v1 (JAR) and v2 verified; signer DN
+  `CN=Signally, OU=Signally, O=00xcyd, C=NG`, certificate SHA-256
+  `4031ccc90b69b1d53b13b8686f242ea16189aea76b0a4be1f0cf74bb239703bb`.
+- SHA-256 of `signally-1.0.1.apk`:
+  `0505fc1c0ed92a20b1d9bead9475f4405b12b20cf2fec336882681f434da8389`.
+- `aapt2 dump badging`: `versionCode='2' versionName='1.0.1'`; permissions are
+  location (fine/coarse), Wi-Fi state/change, phone state, foreground service,
+  foreground service data sync, notifications, and the generated
+  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There is **no `INTERNET`**
+  permission.
+- Release APK installed cleanly on the `NoteBook10Pro` (Android 8.1.0, API 27,
+  `armeabi-v7a`) after uninstalling the debug build; launched to demo mode.
+
+## Verified behaviour
+
+- **Consent first** — fresh install shows the in-app "Before you start"
+  disclosure before any permission prompt. "Not now" leaves the app usable in
+  demo mode. On the debug build, Continue opened Android's runtime prompts
+  (`1 of 2` location, `2 of 2` phone calls); revoking permissions and tapping
+  Scan Wi-Fi showed the shorter "Permission needed" rationale before the system
+  prompt again. Background logging toggle shows "Turn on background logging?"
+  with Not now / Start logging; Not now leaves the service stopped.
+- **ARTEX-style UI** — light neutral canvas, near-black primary action, hairline
+  borders, rounded white cards, tone-coded pills, violet accent; PASSIVE badge
+  and "Passive" tagline wording removed; new violet beacon logo in the header,
+  adaptive launcher icon and empty state.
+- **New logo** — squircle violet with white broadcast beacon; 512×512 store
+  icon regenerated from the same vector.
+- **Learn removed** — LearnActivity, layouts, lessons/demos/checklist strings
+  and banner are gone; no Learn references remain.
+- **Sponsor link** — header Sponsor pill opens
+  `https://github.com/sponsors/00xcyd` in the browser (observed opening Via on
+  the tablet); `.github/FUNDING.yml` added.
+- **OUI vendor lookup** — demo `00:1D:7E:44:55:66` shows Cisco-Linksys, LLC;
+  `F8:01:13:AA:BB:CC` shows HUAWEI TECHNOLOGIES CO.,LTD; `F4:F2:6D:1A:2B:3C`
+  (TP-LINK) is recognised; locally administered MACs show
+  "Randomized / private MAC".
+- **Cell area labels** — offline binary table (13,480 entries: 12,423 global
+  cities pop ≥ 50k from GeoNames, 1,108 Nigeria populated places/POIs, 170
+  OpenStreetMap Lagos POIs/neighbourhoods, curated landmarks). Loading the
+  binary table takes 538 ms on the tablet (down from 12,667 ms for the initial
+  TSV prototype). Demo cells show "Near Shomolu, Lagos" in the card subtitle; a
+  sample lookup at Ikeja City Mall gives "Near Ikeja City Mall, Lagos"; at
+  Victoria Island "Near Victoria Island, Lagos"; University of Lagos "Near
+  University of Lagos, Lagos". The cell card, expanded Area row, map summary
+  and expanded details all show the label; background log JSONL entries include
+  an `area` field. Map footer credits OpenStreetMap/GeoNames; attribution is in
+  `assets/AREA-NOTICE.txt`.
+- **Map** — the fit-before-layout zoom bug remains fixed. Grid, scale bar,
+  accuracy circles, Wi-Fi (violet) and cell (blue) markers render. Live located
+  scans were verified earlier with the test-only mock-location helper; real
+  GNSS on this tablet still never produces a fix, and the no-fix messages are
+  shown. Tapping a cell pin shows the bottom summary card ("Near Shomolu, Lagos
+  · 310 / 260 · LAC 1234 · -91 dBm · 6.52410, 3.37950"); tapping the card
+  expands a details panel with **Area**, MCC/MNC, LAC/TAC, Cell/PCI, signal,
+  state, location and timestamp; tapping again collapses it.
+- **Log viewer** — "View log" opens LogActivity listing the latest JSONL file
+  newest-first with network/vendor/signal/time/location and cell area;
+  Share sends the JSONL file. Verified the screen opens and back returns to the
+  main screen.
+- **Background logging** — switch on shows the consent dialog; Start logging
+  starts the foreground service (persistent notification + Stop action) and
+  appends entries (`log_append wifi=… cell=… written=… total=…`); toggling off
+  stops the service; state persists across force-stop and relaunch.
+- **Screenshots** — refreshed from demo mode only: `docs/ui-main.png`,
+  `docs/ui-cells.png`, `docs/ui-map.png`; fastlane `1.png`–`4.png` (800×1187,
+  status/nav bars cropped) and `icon.png` (512×512).
+
+## Notes and limits
+
+- Located-path checks rely on a test-only mock-location helper
+  (`com.example.mockfix`) installed on the tablet; it is not part of the
+  repository or the app and can be uninstalled.
+- During verification the tablet was also being used interactively, so some
+  screen states were observed live rather than through scripted taps.
+- The map remains a local canvas plot with no basemap tiles in 1.0.1. The
+  2D/3D/satellite/terrain basemap views and vendor device images on pins are
+  planned for 1.1.0 and are not claimed here.
+- The data table in `assets/areas.bin` is 320,136 bytes; `oui.tsv.gz.bin`
+  remains 393,215 bytes. The release APK grew from 2.8 MB (1.0.0) to 3.5 MB.

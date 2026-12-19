@@ -1,13 +1,18 @@
-Signally is a passive radio survey and Wi-Fi security learning tool for Android. It lists nearby Wi-Fi networks and cell towers, flags weak configurations, and exports the observations as CSV for analysis or mapping.
+Signally is a passive, offline Wi-Fi and cell-tower survey app for Android. Scan nearby networks and cells, identify the hardware vendor behind each BSSID, plot located observations on an offline map, export your survey, and let background logging collect readings every 15 minutes.
 
-Wi-Fi observations include SSID, BSSID, channel, frequency, signal strength, and the advertised security capabilities. Signally flags open networks, WEP, WPS, and TKIP so you can see which access points are using outdated settings. Tap any observation card to expand its full details, including location and timestamp.
+• Wi-Fi scan: SSID, BSSID, channel, frequency, signal strength, security and weak-configuration flags (Open, WEP, WPS, TKIP).
+• Cell scan: network type, MCC/MNC, LAC/TAC, cell identity/PCI, signal strength and registered/neighbour state. Located cell towers show a readable area, e.g. "Near Ikeja City Mall, Lagos", from a bundled offline area table (OpenStreetMap, GeoNames).
+• Offline OUI vendor lookup: bundled IEEE MA-L registry (40,747 prefixes). Locally administered MACs are marked "Randomized / private MAC".
+• Expandable observation cards with every available field.
+• Offline map: coordinate grid, scale bar, accuracy circles, pan and zoom, and a "You" marker from a fresh location fix. Tap a pin for a summary card; tap the card to expand full details.
+• Exports: CSV (with vendor), GeoJSON, KML, and the background log as JSONL, shared through Android's share sheet.
+• Background logging (opt-in): scans every 15 minutes, writes a daily JSONL log on the device, and shows a persistent notification with a Stop action. The in-app View log screen lists entries (network, vendor, signal, time, location) and can share the latest log.
+• Consent first: Signally explains what it reads and why before Android's permission prompts appear, and asks before starting background logging. You can decline and still browse the app.
+• No INTERNET permission, no ads, no analytics, no trackers and no accounts. Everything stays on your device.
 
-Cell observations include network type, MCC/MNC, LAC/TAC, cell identity or PCI, and signal strength where the device and network expose them. Dual-SIM and 5G NR data appear on devices that support them. While a scan runs, animated rings, a progress bar, and pulsing controls show that scanning is in progress.
+Android requires location permission to return Wi-Fi and cell scan results. Location is also used to tag observations and place you on the map. The app only requests location while you scan, locate, or run background logging.
 
-The built-in Learn section explains common Wi-Fi weak spots in short illustrated lessons: WEP, WPS, TKIP, open networks, and WPA3 with strong passphrases. It includes a pure-math WPS keyspace demo, a fixed offline PBKDF2 dictionary demo on synthetic data, and a local router-hardening checklist. The demos never accept captured handshakes or target hashes.
+Signally is a survey tool, not an attack tool. It does not connect to networks, capture handshakes, crack passwords, test WPS PINs, or probe routers. Use it only on networks and devices you are authorized to assess.
 
-Everything is stored locally. The app has no internet permission, no analytics, and no trackers. Use the Export button to share the CSV with any app on the device.
-
-Android requires location permission for Wi-Fi and cell scan results, even though Signally does not use a map or upload your location. Location services must also be enabled. The app reads the last known location only to tag each observation with coordinates; it does not request continuous location updates.
-
-Signally is a survey and education tool, not an attack tool. It does not connect to networks, capture handshakes, crack passwords, test WPS PINs, or attempt to recover credentials. Use it on networks and devices you are authorized to assess.
+Source code: https://github.com/00xcyd/signally
+Sponsor: https://github.com/sponsors/00xcyd

@@ -30,6 +30,10 @@ class ObservationAdapter : RecyclerView.Adapter<ObservationAdapter.Holder>() {
         }
     }
 
+    fun refresh() {
+        notifyDataSetChanged()
+    }
+
     private fun keyOf(observation: Observation): String = when (observation.kind) {
         ObservationKind.WIFI -> "wifi:${observation.bssid ?: observation.title}"
         ObservationKind.CELL ->
@@ -195,14 +199,16 @@ class ObservationAdapter : RecyclerView.Adapter<ObservationAdapter.Holder>() {
                 return parts.joinToString(" · ").ifBlank { observation.details }
             }
 
-            val parts = listOfNotNull(
-                observation.lacTac
-                    ?.takeIf { it.isNotBlank() && it != "?" }
-                    ?.let { "LAC/TAC $it" },
-                observation.cidPci
-                    ?.takeIf { it.isNotBlank() && it != "?" }
-                    ?.let { "Cell $it" }
-            )
+            val parts = mutableListOf<String>()
+            AreaLookup.labelFor(itemView.context, observation.latitude, observation.longitude)
+                ?.takeIf { it.isNotBlank() }
+                ?.let { parts += it }
+            observation.lacTac
+                ?.takeIf { it.isNotBlank() && it != "?" }
+                ?.let { parts += "LAC/TAC $it" }
+            observation.cidPci
+                ?.takeIf { it.isNotBlank() && it != "?" }
+                ?.let { parts += "Cell $it" }
             return parts.joinToString(" · ").ifBlank { observation.network ?: observation.title }
         }
 
@@ -226,6 +232,11 @@ class ObservationAdapter : RecyclerView.Adapter<ObservationAdapter.Holder>() {
                     R.drawable.ic_tag,
                     R.string.label_bssid,
                     orUnavailable(observation.bssid)
+                )
+                rows += DetailRow(
+                    R.drawable.ic_router,
+                    R.string.label_vendor,
+                    vendorText(observation)
                 )
                 val channelText = when {
                     observation.channel != null && observation.frequencyMhz != null ->
@@ -256,6 +267,16 @@ class ObservationAdapter : RecyclerView.Adapter<ObservationAdapter.Holder>() {
                     R.drawable.ic_cell,
                     R.string.label_network,
                     orUnavailable(observation.network)
+                )
+                val area = AreaLookup.labelFor(
+                    context,
+                    observation.latitude,
+                    observation.longitude
+                )
+                rows += DetailRow(
+                    R.drawable.ic_pin,
+                    R.string.label_area,
+                    area ?: context.getString(R.string.area_unavailable)
                 )
                 val mcc = observation.mcc
                 val mnc = observation.mnc
@@ -319,6 +340,15 @@ class ObservationAdapter : RecyclerView.Adapter<ObservationAdapter.Holder>() {
                     context.getString(signalQuality.labelRes)
             }
             return DetailRow(R.drawable.ic_signal, R.string.label_rssi, value)
+        }
+
+        private fun vendorText(observation: Observation): String {
+            val context = itemView.context
+            if (ExportUtils.isRandomized(observation)) {
+                return context.getString(R.string.vendor_randomized)
+            }
+            return ExportUtils.vendorFor(observation)
+                ?: context.getString(R.string.vendor_unknown)
         }
 
         private fun locationText(observation: Observation): String {

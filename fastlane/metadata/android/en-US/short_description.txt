@@ -1,1 +1,1 @@
-Passive Wi-Fi and cell survey with CSV export
+Offline Wi-Fi & cell survey with map, vendor lookup and export

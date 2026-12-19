@@ -1,100 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="240dp"
-    android:height="160dp"
-    android:viewportWidth="240"
-    android:viewportHeight="160">
-    <!-- soft backdrop -->
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- soft disc -->
     <path
-        android:fillColor="#E2F5F2"
-        android:pathData="M58,82 A62,62 0 1 1 182,82 A62,62 0 1 1 58,82 Z" />
-    <path
-        android:fillColor="#CCFBF1"
-        android:pathData="M74,132 A46,5 0 1 1 166,132 A46,5 0 1 1 74,132 Z" />
-
-    <!-- radio tower -->
+        android:fillColor="#F5F5F5"
+        android:pathData="M12,0 A12,12 0 1 1 12,24 A12,12 0 1 1 12,0 Z" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M97.5,33 A26,26 0 0 0 97.5,59"
-        android:strokeColor="#2DD4BF"
-        android:strokeLineCap="round"
-        android:strokeWidth="4" />
+        android:pathData="M12,0 A12,12 0 1 1 12,24 A12,12 0 1 1 12,0 Z"
+        android:strokeColor="#E5E5E5"
+        android:strokeWidth="1" />
+    <!-- violet beacon -->
+    <path
+        android:fillColor="#6D28D9"
+        android:pathData="M10.1,12 A1.9,1.9 0 1 1 13.9,12 A1.9,1.9 0 1 1 10.1,12 Z" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M142.5,33 A26,26 0 0 1 142.5,59"
-        android:strokeColor="#2DD4BF"
+        android:pathData="M15.3,8.9 A4.6,4.6 0 0 1 15.3,15.1"
+        android:strokeColor="#6D28D9"
         android:strokeLineCap="round"
-        android:strokeWidth="4" />
+        android:strokeWidth="1.8" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M83.6,25 A42,42 0 0 0 83.6,67"
-        android:strokeColor="#99F6E4"
+        android:pathData="M8.7,8.9 A4.6,4.6 0 0 0 8.7,15.1"
+        android:strokeColor="#6D28D9"
         android:strokeLineCap="round"
-        android:strokeWidth="3" />
+        android:strokeWidth="1.8" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M156.4,25 A42,42 0 0 1 156.4,67"
-        android:strokeColor="#99F6E4"
+        android:pathData="M18.3,6.3 A8.4,8.4 0 0 1 18.3,17.7"
+        android:strokeColor="#8B5CF6"
         android:strokeLineCap="round"
-        android:strokeWidth="3" />
+        android:strokeWidth="1.8" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M120,52 L98,128 M120,52 L142,128"
-        android:strokeColor="#0F766E"
+        android:pathData="M5.7,6.3 A8.4,8.4 0 0 0 5.7,17.7"
+        android:strokeColor="#8B5CF6"
         android:strokeLineCap="round"
-        android:strokeWidth="5" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M120,60 L120,128"
-        android:strokeColor="#0F766E"
-        android:strokeLineCap="round"
-        android:strokeWidth="3" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M104,104 L136,104 M111,82 L129,82 M108,82 L132,104 M132,82 L108,104"
-        android:strokeColor="#5EEAD4"
-        android:strokeLineCap="round"
-        android:strokeWidth="2.4" />
-    <path
-        android:fillColor="#0F766E"
-        android:pathData="M114,46 A6,6 0 1 1 126,46 A6,6 0 1 1 114,46 Z" />
-
-    <!-- floating wifi glyph -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M43.64,83.64 A9,9 0 0 1 56.36,83.64"
-        android:strokeColor="#60A5FA"
-        android:strokeLineCap="round"
-        android:strokeWidth="2.5" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M38.69,78.69 A16,16 0 0 1 61.31,78.69"
-        android:strokeColor="#60A5FA"
-        android:strokeLineCap="round"
-        android:strokeWidth="2.5" />
-    <path
-        android:fillColor="#1D4ED8"
-        android:pathData="M47,90 A3,3 0 1 1 53,90 A3,3 0 1 1 47,90 Z" />
-
-    <!-- location pin -->
-    <path
-        android:fillColor="#1D4ED8"
-        android:pathData="M178,80 C171.4,80 166,85.4 166,92 C166,100 178,112 178,112 C178,112 190,100 190,92 C190,85.4 184.6,80 178,80 Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M174,92 A4,4 0 1 1 182,92 A4,4 0 1 1 174,92 Z" />
-
-    <!-- sparkles -->
-    <path
-        android:fillColor="#5EEAD4"
-        android:pathData="M67.5,52 A2.5,2.5 0 1 1 72.5,52 A2.5,2.5 0 1 1 67.5,52 Z" />
-    <path
-        android:fillColor="#2DD4BF"
-        android:pathData="M166,54 A2,2 0 1 1 170,54 A2,2 0 1 1 166,54 Z" />
-    <path
-        android:fillColor="#93C5FD"
-        android:pathData="M86,118 A2,2 0 1 1 90,118 A2,2 0 1 1 86,118 Z" />
-    <path
-        android:fillColor="#99F6E4"
-        android:pathData="M147.5,122 A2.5,2.5 0 1 1 152.5,122 A2.5,2.5 0 1 1 147.5,122 Z" />
+        android:strokeWidth="1.8" />
 </vector>

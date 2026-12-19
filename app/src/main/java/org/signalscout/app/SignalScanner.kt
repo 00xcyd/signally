@@ -8,9 +8,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
+import android.os.Looper
 import android.telephony.CellInfo
 import android.telephony.CellInfoCdma
 import android.telephony.CellInfoGsm
@@ -24,6 +27,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -31,6 +36,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import java.util.concurrent.atomic.AtomicReference
 
 class SignalScanner(private val context: Context) {
 
@@ -71,74 +77,84 @@ class SignalScanner(private val context: Context) {
             return@withContext emptyList()
         }
 
-        val location = lastKnownLocation()
-        val filter = IntentFilter(WifiManager.SCAN_RESULTS_AVAILABLE_ACTION)
-        val resultsReady = CompletableDeferred<Unit>()
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(receiverContext: Context?, intent: Intent?) {
-                if (intent?.action == WifiManager.SCAN_RESULTS_AVAILABLE_ACTION) {
-                    resultsReady.complete(Unit)
+        coroutineScope {
+            // Request the location fix while the Wi-Fi scan is running so the
+            // two slow radio operations do not add up.
+            val locationDeferred = async { currentLocation() }
+
+            val filter = IntentFilter(WifiManager.SCAN_RESULTS_AVAILABLE_ACTION)
+            val resultsReady = CompletableDeferred<Unit>()
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                    if (intent?.action == WifiManager.SCAN_RESULTS_AVAILABLE_ACTION) {
+                        resultsReady.complete(Unit)
+                    }
                 }
             }
-        }
 
-        ContextCompat.registerReceiver(
-            appContext,
-            receiver,
-            filter,
-            ContextCompat.RECEIVER_NOT_EXPORTED
-        )
+            ContextCompat.registerReceiver(
+                appContext,
+                receiver,
+                filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED
+            )
 
-        try {
-            @Suppress("DEPRECATION")
-            val started = runCatching { wifiManager.startScan() }.getOrDefault(false)
-            if (started) {
-                withTimeoutOrNull(8_000) { resultsReady.await() }
-            }
-
-            @Suppress("DEPRECATION")
-            var results = wifiManager.scanResults ?: emptyList()
-            val deadline = System.currentTimeMillis() + 7_000
-            while (results.isEmpty() && System.currentTimeMillis() < deadline) {
-                delay(500)
+            try {
                 @Suppress("DEPRECATION")
-                results = wifiManager.scanResults ?: emptyList()
-            }
-            Log.i("SignalScanner", "wifi startScan=$started results=${results.size}")
-
-            results
-                .filter { !it.SSID.isNullOrBlank() || !it.BSSID.isNullOrBlank() }
-                .sortedByDescending { it.level }
-                .map { result ->
-                    val security = securityLabel(result.capabilities)
-                    val flags = flagList(result.capabilities)
-                    val channel = channelForFrequency(result.frequency)
-                    val detailParts = mutableListOf<String>()
-                    detailParts += result.BSSID ?: "BSSID ?"
-                    detailParts += "${result.level} dBm"
-                    detailParts += channel?.let { "ch $it" } ?: "${result.frequency} MHz"
-                    detailParts += security
-                    if (flags.isNotEmpty()) detailParts += flags.joinToString(" ")
-
-                    Observation(
-                        kind = ObservationKind.WIFI,
-                        title = result.SSID?.takeIf { it.isNotBlank() } ?: "(hidden SSID)",
-                        details = detailParts.joinToString(" · "),
-                        timestampUtc = nowUtc(),
-                        ssid = result.SSID,
-                        bssid = result.BSSID,
-                        frequencyMhz = result.frequency,
-                        channel = channel,
-                        rssi = result.level,
-                        security = security,
-                        flags = flags.joinToString(" "),
-                        latitude = location?.latitude,
-                        longitude = location?.longitude,
-                        accuracyM = location?.accuracy
-                    )
+                val started = runCatching { wifiManager.startScan() }.getOrDefault(false)
+                if (started) {
+                    withTimeoutOrNull(8_000) { resultsReady.await() }
                 }
-        } finally {
-            runCatching { appContext.unregisterReceiver(receiver) }
+
+                @Suppress("DEPRECATION")
+                var results = wifiManager.scanResults ?: emptyList()
+                val deadline = System.currentTimeMillis() + 7_000
+                while (results.isEmpty() && System.currentTimeMillis() < deadline) {
+                    delay(500)
+                    @Suppress("DEPRECATION")
+                    results = wifiManager.scanResults ?: emptyList()
+                }
+
+                val location = locationDeferred.await()
+                Log.i(
+                    TAG,
+                    "wifi startScan=$started results=${results.size} fix=${location?.describe() ?: "none"}"
+                )
+
+                results
+                    .filter { !it.SSID.isNullOrBlank() || !it.BSSID.isNullOrBlank() }
+                    .sortedByDescending { it.level }
+                    .map { result ->
+                        val security = securityLabel(result.capabilities)
+                        val flags = flagList(result.capabilities)
+                        val channel = channelForFrequency(result.frequency)
+                        val detailParts = mutableListOf<String>()
+                        detailParts += result.BSSID ?: "BSSID ?"
+                        detailParts += "${result.level} dBm"
+                        detailParts += channel?.let { "ch $it" } ?: "${result.frequency} MHz"
+                        detailParts += security
+                        if (flags.isNotEmpty()) detailParts += flags.joinToString(" ")
+
+                        Observation(
+                            kind = ObservationKind.WIFI,
+                            title = result.SSID?.takeIf { it.isNotBlank() } ?: "(hidden SSID)",
+                            details = detailParts.joinToString(" · "),
+                            timestampUtc = nowUtc(),
+                            ssid = result.SSID,
+                            bssid = result.BSSID,
+                            frequencyMhz = result.frequency,
+                            channel = channel,
+                            rssi = result.level,
+                            security = security,
+                            flags = flags.joinToString(" "),
+                            latitude = location?.latitude,
+                            longitude = location?.longitude,
+                            accuracyM = location?.accuracy
+                        )
+                    }
+            } finally {
+                runCatching { appContext.unregisterReceiver(receiver) }
+            }
         }
     }
 
@@ -148,10 +164,117 @@ class SignalScanner(private val context: Context) {
             return@withContext emptyList()
         }
 
-        val location = lastKnownLocation()
-        val cells = runCatching { telephonyManager.allCellInfo }.getOrNull() ?: emptyList()
-        cells.mapNotNull { cell -> cellToObservation(cell, location) }
+        coroutineScope {
+            val locationDeferred = async { currentLocation() }
+            val cells = runCatching { telephonyManager.allCellInfo }.getOrNull() ?: emptyList()
+            val location = locationDeferred.await()
+            Log.i(
+                TAG,
+                "cell results=${cells.size} fix=${location?.describe() ?: "none"}"
+            )
+            cells.mapNotNull { cell -> cellToObservation(cell, location) }
+        }
     }
+
+    /**
+     * Returns the best location available right now: a location fix that is
+     * either already cached or requested from every enabled provider for up to
+     * [timeoutMs]. The GNSS engine only starts producing fixes while a request
+     * is active, so asking for lastKnownLocation alone is usually empty.
+     */
+    @SuppressLint("MissingPermission")
+    suspend fun currentLocation(timeoutMs: Long = 7_000L): Location? = withContext(Dispatchers.IO) {
+        if (!hasLocationPermission()) {
+            return@withContext null
+        }
+
+        val lastKnown = lastKnownLocation()
+        val providers = listOf(
+            LocationManager.GPS_PROVIDER,
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER
+        ).filter { provider ->
+            runCatching { locationManager.isProviderEnabled(provider) }.getOrDefault(false)
+        }
+
+        if (providers.isEmpty()) {
+            Log.i(TAG, "location providers=none last=${lastKnown?.describe() ?: "none"}")
+            return@withContext lastKnown
+        }
+
+        val fresh = AtomicReference<Location?>(null)
+        val firstUsable = CompletableDeferred<Location>()
+        val listener = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                val previous = fresh.get()
+                if (previous == null || isBetter(location, previous)) {
+                    fresh.set(location)
+                }
+                if (location.accuracy in 0f..60f && !firstUsable.isCompleted) {
+                    firstUsable.complete(location)
+                }
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+
+            override fun onProviderEnabled(provider: String) {}
+
+            override fun onProviderDisabled(provider: String) {}
+        }
+
+        providers.forEach { provider ->
+            runCatching {
+                locationManager.requestLocationUpdates(
+                    provider,
+                    0L,
+                    0f,
+                    listener,
+                    Looper.getMainLooper()
+                )
+            }.onFailure { Log.w(TAG, "location request failed provider=$provider", it) }
+        }
+
+        val usable = withTimeoutOrNull(timeoutMs) { firstUsable.await() }
+        providers.forEach { provider ->
+            runCatching { locationManager.removeUpdates(listener) }
+        }
+
+        val freshFix = usable ?: fresh.get()
+        val chosen = pickLocation(freshFix, lastKnown)
+        Log.i(
+            TAG,
+            "location providers=${providers.joinToString(",")} " +
+                "fresh=${freshFix?.describe() ?: "none"} " +
+                "last=${lastKnown?.describe() ?: "none"}"
+        )
+        chosen
+    }
+
+    private fun isBetter(candidate: Location, current: Location): Boolean {
+        if (candidate.accuracy != current.accuracy) return candidate.accuracy < current.accuracy
+        return candidate.time > current.time
+    }
+
+    private fun pickLocation(fresh: Location?, lastKnown: Location?): Location? {
+        if (fresh == null) return lastKnown
+        if (lastKnown == null) return fresh
+        val lastAge = System.currentTimeMillis() - lastKnown.time
+        return if (lastAge in 0..120_000 && lastKnown.accuracy + 25f < fresh.accuracy) {
+            lastKnown
+        } else {
+            fresh
+        }
+    }
+
+    private fun Location.describe(): String = String.format(
+        Locale.US,
+        "%.5f,%.5f acc=%.0fm age=%ds",
+        latitude,
+        longitude,
+        accuracy,
+        (System.currentTimeMillis() - time) / 1000
+    )
 
     @Suppress("DEPRECATION")
     private fun cellToObservation(cell: CellInfo, location: Location?): Observation? {
@@ -282,8 +405,64 @@ class SignalScanner(private val context: Context) {
         )
     }
 
+    /**
+     * Starts a continuous location request on every enabled provider and
+     * delivers updates on the main thread. The caller owns the returned
+     * listener and must pass it to [stopLocationUpdates].
+     */
     @SuppressLint("MissingPermission")
-    private fun lastKnownLocation(): Location? {
+    fun requestFreshLocation(onFix: (Location) -> Unit): LocationListener? {
+        if (!hasLocationPermission()) return null
+
+        val providers = listOf(
+            LocationManager.GPS_PROVIDER,
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER
+        ).filter { provider ->
+            runCatching { locationManager.isProviderEnabled(provider) }.getOrDefault(false)
+        }
+        if (providers.isEmpty()) {
+            Log.i(TAG, "watch providers=none")
+            return null
+        }
+
+        val listener = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                onFix(location)
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+
+            override fun onProviderEnabled(provider: String) {}
+
+            override fun onProviderDisabled(provider: String) {}
+        }
+
+        providers.forEach { provider ->
+            runCatching {
+                locationManager.requestLocationUpdates(
+                    provider,
+                    0L,
+                    0f,
+                    listener,
+                    Looper.getMainLooper()
+                )
+            }.onFailure { Log.w(TAG, "watch request failed provider=$provider", it) }
+        }
+        Log.i(TAG, "watch started providers=${providers.joinToString(",")}")
+        return listener
+    }
+
+    @SuppressLint("MissingPermission")
+    fun stopLocationUpdates(listener: LocationListener?) {
+        if (listener == null) return
+        runCatching { locationManager.removeUpdates(listener) }
+        Log.i(TAG, "watch stopped")
+    }
+
+    @SuppressLint("MissingPermission")
+    fun lastKnownLocation(): Location? {
         if (!hasLocationPermission()) {
             return null
         }
@@ -343,5 +522,9 @@ class SignalScanner(private val context: Context) {
         val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         format.timeZone = TimeZone.getTimeZone("UTC")
         return format.format(Date())
+    }
+
+    companion object {
+        private const val TAG = "SignalScanner"
     }
 }

@@ -2,10 +2,7 @@ package org.signalscout.app
 
 import android.content.Context
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
-import java.util.TimeZone
 
 object CsvExporter {
 
@@ -27,20 +24,13 @@ object CsvExporter {
         "registered",
         "latitude",
         "longitude",
-        "accuracy_m"
+        "accuracy_m",
+        "vendor"
     )
 
     fun export(context: Context, observations: List<Observation>): File {
-        val dir = context.getExternalFilesDir("exports") ?: File(context.filesDir, "exports")
-        if (!dir.exists()) {
-            dir.mkdirs()
-        }
-
-        val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }.format(Date())
-
-        val file = File(dir, "signally-$stamp.csv")
+        val dir = ExportUtils.exportDir(context)
+        val file = File(dir, "signally-${ExportUtils.stamp()}.csv")
         file.bufferedWriter().use { writer ->
             writer.appendLine(header.joinToString(","))
             observations.forEach { observation ->
@@ -62,7 +52,8 @@ object CsvExporter {
                     observation.registered?.toString().orEmpty(),
                     observation.latitude?.toString().orEmpty(),
                     observation.longitude?.toString().orEmpty(),
-                    observation.accuracyM?.toString().orEmpty()
+                    observation.accuracyM?.toString().orEmpty(),
+                    ExportUtils.vendorFor(observation).orEmpty()
                 )
                 writer.appendLine(row.joinToString(",") { csvEscape(it) })
             }

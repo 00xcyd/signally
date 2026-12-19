@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sponsor Signally
+    url: https://github.com/sponsors/00xcyd
+    about: Support the project's development
+  - name: Security issue
+    url: https://github.com/00xcyd/signally/security/advisories/new
+    about: Report a vulnerability privately

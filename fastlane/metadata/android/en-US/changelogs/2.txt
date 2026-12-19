@@ -1,0 +1,11 @@
+Version 1.0.1
+
+• New ARTEX-inspired light UI with a new violet beacon logo
+• Offline OUI vendor lookup (IEEE MA-L), randomized MAC detection
+• Cell towers show an area label, e.g. "Near Ikeja City Mall, Lagos"
+• Exports: CSV with vendor, GeoJSON, KML, background log JSONL
+• Offline map with pan/zoom, accuracy circles, You marker; tap a pin then the bottom card to expand full details
+• Opt-in background logging every 15 min with notification, Stop action and in-app readable log viewer
+• In-app permission and logging disclosures before access; Not now keeps the app usable
+• Sponsor button (GitHub Sponsors) in the app header
+• Removed the "Wi-Fi security, explained" Learn section

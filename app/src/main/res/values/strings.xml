@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Signally</string>
-    <string name="app_tagline">Passive Wi-Fi &amp; cell survey</string>
-    <string name="badge_passive">PASSIVE</string>
+    <string name="app_tagline">Wi-Fi &amp; cell survey</string>
+    <string name="sponsor_link">Sponsor</string>
+    <string name="sponsor_unavailable">No browser available to open the sponsor page.</string>
+    <string name="nav_back">Back</string>
 
     <string name="scan_wifi">Scan Wi-Fi</string>
     <string name="scan_cell">Scan cell</string>
     <string name="export_csv">Export CSV</string>
 
     <string name="status_ready">Ready to scan nearby networks and cells.</string>
-    <string name="status_permission_denied">Location permission is required to scan.</string>
+    <string name="status_permission_denied">Location permission is required to scan. Tap a scan, Map, or logging control to review the disclosure and permission prompt.</string>
     <string name="status_location_off">Turn on location services to receive scan results.</string>
     <string name="status_wifi_off">Wi-Fi is off. Turn it on to scan networks.</string>
     <string name="status_scanning">Scanning…</string>
@@ -17,7 +19,10 @@
     <string name="status_scanning_cell">Scanning cell towers…</string>
     <string name="status_wifi_done">Wi-Fi scan complete: %1$d networks.</string>
     <string name="status_cell_done">Cell scan complete: %1$d cells.</string>
+    <string name="status_wifi_done_nofix">Wi-Fi scan complete: %1$d networks · no location fix</string>
+    <string name="status_cell_done_nofix">Cell scan complete: %1$d cells · no location fix</string>
     <string name="status_done">Scan complete.</string>
+    <string name="status_done_nofix">Scan complete · no location fix, map pins unavailable.</string>
     <string name="status_done_wifi_off">Scan complete. Wi-Fi was off.</string>
     <string name="status_done_location_off">Scan complete. Location services were off.</string>
     <string name="status_demo">Demo data — no live scan.</string>
@@ -31,84 +36,6 @@
     <string name="section_count">%1$d found</string>
     <string name="empty_title">No observations yet</string>
     <string name="empty_body">Tap Scan Wi-Fi or Scan cell to begin.</string>
-
-    <string name="learn_banner_title">Wi-Fi security, explained</string>
-    <string name="learn_banner_subtitle">Lessons, demos, and a router checklist</string>
-    <string name="learn_header_title">Learn</string>
-    <string name="learn_header_subtitle">Wi-Fi security, explained</string>
-    <string name="learn_back">Back</string>
-    <string name="learn_intro_title">How Wi-Fi security fails</string>
-    <string name="learn_intro_body">Most home networks are not broken by magic. They fail because an old setting is still switched on, a short passphrase is reused, or a convenience feature was never disabled. These short lessons explain the common weak spots and what to do about them.</string>
-    <string name="lesson_how_it_works">How it works</string>
-    <string name="lesson_why_it_is_weak">Why it is weak</string>
-    <string name="lesson_what_to_do">What to do</string>
-
-    <string name="lesson_wep_title">WEP encryption</string>
-    <string name="lesson_wep_summary">Old RC4 encryption with reused keys</string>
-    <string name="lesson_wep_severity">Broken</string>
-    <string name="lesson_wep_how">WEP encrypts traffic with RC4 using a short initialization vector (IV). The IV space is small, so keys repeat on busy networks.</string>
-    <string name="lesson_wep_why">Reused keystreams leak relationships between plaintext and ciphertext. Enough captured traffic is usually all it takes to recover the key. WEP offers no meaningful confidentiality today.</string>
-    <string name="lesson_wep_fix">Switch the access point to WPA2-AES or WPA3. If the router only supports WEP, replace the router.</string>
-
-    <string name="lesson_wps_title">WPS push-button and PIN</string>
-    <string name="lesson_wps_summary">Convenience feature with a small PIN space</string>
-    <string name="lesson_wps_severity">High risk</string>
-    <string name="lesson_wps_how">WPS lets a client join with an 8-digit PIN or a physical push button. The PIN space is 10^8, but the final digit is a checksum, leaving about 10^7 real candidates.</string>
-    <string name="lesson_wps_why">Some routers use weak PIN generation or allow unlimited attempts. Older implementations can expose enough of the exchange to test PINs offline. WPS is often left on long after setup.</string>
-    <string name="lesson_wps_fix">Disable WPS in the router admin page and update the firmware. If you must use it, prefer the physical push button and turn WPS back off afterwards. Signally flags WPS in the scan list so you can verify.</string>
-
-    <string name="lesson_tkip_title">TKIP cipher</string>
-    <string name="lesson_tkip_summary">A WEP-era stopgap that is still enabled</string>
-    <string name="lesson_tkip_severity">Deprecated</string>
-    <string name="lesson_tkip_how">TKIP was designed as a firmware upgrade for WEP-era hardware. It still uses RC4, with per-packet key mixing and a message integrity check added on top.</string>
-    <string name="lesson_tkip_why">TKIP has known cryptographic weaknesses and is deprecated by the Wi-Fi Alliance. It limits throughput and is not allowed in WPA3 or WPA2-only modes. Seeing TKIP usually means old firmware or a mixed-mode default.</string>
-    <string name="lesson_tkip_fix">Use AES-CCMP with WPA2, or GCMP with WPA3. Set the access point to WPA2/WPA3-only and turn off TKIP mixed mode.</string>
-
-    <string name="lesson_open_title">Open networks</string>
-    <string name="lesson_open_summary">No encryption and no real authentication</string>
-    <string name="lesson_open_severity">No encryption</string>
-    <string name="lesson_open_how">An open network accepts any client and sends traffic without link-layer encryption. Anyone in range can read unprotected traffic and join the network.</string>
-    <string name="lesson_open_why">A familiar name such as “Free Wi-Fi” is easy to imitate. On a rogue access point, unencrypted HTTP, DNS, and some app traffic can be observed or modified. Captive portals add another place to enter credentials.</string>
-    <string name="lesson_open_fix">Avoid open Wi-Fi for accounts, banking, or work. Use HTTPS and a trusted VPN, and confirm the network name with staff. On your own network, enable WPA2-AES or WPA3.</string>
-
-    <string name="lesson_wpa3_title">WPA3 and passphrases</string>
-    <string name="lesson_wpa3_summary">The current standard, and the part people skip</string>
-    <string name="lesson_wpa3_severity">Best practice</string>
-    <string name="lesson_wpa3_how">WPA3 uses SAE (Simultaneous Authentication of Equals), a password-authenticated key exchange. It replaces the WPA2 handshake that can be captured and guessed offline.</string>
-    <string name="lesson_wpa3_why">WPA3 resists offline dictionary attacks, but a weak passphrase can still be guessed online. Mixed WPA2/WPA3 mode keeps older clients working, which can leave the WPA2 path available.</string>
-    <string name="lesson_wpa3_fix">Use WPA3 if every device supports it, otherwise WPA2-AES with a long random passphrase of 12 or more characters. Update router firmware and keep WPS off.</string>
-
-    <string name="demo_wps_title">WPS PIN keyspace</string>
-    <string name="demo_wps_body">A WPS PIN has 8 digits, but the final digit is a checksum. That leaves about 10 million real guesses. Move the slider to see how long a search would take at different speeds.</string>
-    <string name="demo_wps_speed_label">Attempts per second</string>
-    <string name="demo_wps_result">At %1$d attempts/sec: about %2$s.</string>
-    <string name="demo_wps_keyspace">Effective PIN space: 10,000,000</string>
-    <string name="demo_wps_note">Pure math demo. Signally does not send WPS attempts or test PINs.</string>
-
-    <string name="demo_dict_title">Why passphrases matter</string>
-    <string name="demo_dict_body">This demo runs PBKDF2 against a synthetic handshake for a made-up network, DemoLab. It tries a fixed built-in word list. Nothing is captured or sent.</string>
-    <string name="demo_dict_run">Run offline demo</string>
-    <string name="demo_dict_running">Trying candidates…</string>
-    <string name="demo_dict_result_found">Found “%1$s” after %2$d candidates in %3$d ms. A longer random passphrase would make this search infeasible.</string>
-    <string name="demo_dict_result_none">No candidate matched after %1$d attempts.</string>
-    <string name="demo_dict_note">Fixed toy example. The app cannot import real handshakes or accept a target hash.</string>
-
-    <string name="checklist_title">Harden your own router</string>
-    <string name="checklist_subtitle">Tick what you have already done. Stored only on this device.</string>
-    <string name="checklist_wpa3">WPA2-AES or WPA3 enabled</string>
-    <string name="checklist_wps_off">WPS turned off</string>
-    <string name="checklist_tkip_off">TKIP and mixed mode disabled</string>
-    <string name="checklist_password">Long, random Wi-Fi passphrase</string>
-    <string name="checklist_firmware">Router firmware is up to date</string>
-    <string name="checklist_guest">Guest network isolated from your devices</string>
-    <string name="checklist_progress">%1$d of %2$d done</string>
-
-    <string name="learn_disclaimer">Signally is passive by design. It never captures handshakes, tests PINs, or connects to networks. Practice only on equipment you own.</string>
-
-    <string name="duration_seconds">%1$.1f seconds</string>
-    <string name="duration_minutes">%1$.1f minutes</string>
-    <string name="duration_hours">%1$.1f hours</string>
-    <string name="duration_days">%1$.1f days</string>
 
     <string name="chip_registered">Registered</string>
     <string name="chip_neighbor">Neighbor</string>
@@ -129,6 +56,8 @@
     <string name="label_state">State</string>
     <string name="label_observed">Observed</string>
     <string name="label_location">Location</string>
+    <string name="label_area">Area</string>
+    <string name="area_unavailable">No location fix</string>
     <string name="state_registered">Registered</string>
     <string name="state_neighbor">Neighbor</string>
     <string name="expand_details">Expand details</string>
@@ -144,4 +73,80 @@
     <string name="location_format_no_accuracy">%1$.5f, %2$.5f</string>
     <string name="nothing_to_export">Nothing to export yet.</string>
     <string name="share_csv">Share CSV</string>
+
+    <string name="export_title">Export</string>
+    <string name="export_short">Export</string>
+    <string name="export_geojson">GeoJSON</string>
+    <string name="export_kml">KML</string>
+    <string name="export_log">Background log (JSONL)</string>
+    <string name="export_log_empty">No background log yet. Turn on background logging first.</string>
+    <string name="export_failed">Export failed.</string>
+    <string name="share_export">Share export</string>
+
+    <string name="label_vendor">Vendor</string>
+    <string name="vendor_unknown">Unknown vendor</string>
+    <string name="vendor_randomized">Randomized / private MAC</string>
+
+    <string name="map_tile">Map</string>
+    <string name="map_header_title">Map</string>
+    <string name="map_header_subtitle">Offline plot · no tiles</string>
+    <string name="map_fit">Fit</string>
+    <string name="map_locate">Locate</string>
+    <string name="map_you">You</string>
+    <string name="map_legend_wifi">Wi-Fi</string>
+    <string name="map_legend_cell">Cell</string>
+    <string name="map_legend_you">You</string>
+    <string name="map_hint_title">Tap a marker</string>
+    <string name="map_hint_body">Pan to move, pinch to zoom, double-tap to zoom in. Tap a pin for its summary, then tap the card to expand full details.</string>
+    <string name="map_locating_title">Finding your location…</string>
+    <string name="map_locating_body">Requesting a location fix so the map can place your scans. Location stays on this device. You can still browse existing pins.</string>
+    <string name="map_permission_title">Location access needed</string>
+    <string name="map_permission_body">Allow Location from the main screen to place yourself on the map. Existing located observations are still shown.</string>
+    <string name="map_you_title">You are here</string>
+    <string name="map_you_body">These observations were scanned without a location fix. Run a new scan to pin nearby Wi-Fi and cells to this spot.</string>
+    <string name="map_locate_failed">No location fix yet. Move to a clear view of the sky and try again.</string>
+    <string name="map_nofix_title">No location fix</string>
+    <string name="map_nofix_body">Signally pins each scan to the device\'s location. Tap Locate when you have a clear view of the sky, then run a new scan.</string>
+    <string name="map_empty_title">No located observations</string>
+    <string name="map_empty_body">Signally tags each scan with the device\'s location. Turn on location services, wait for a fix, then scan again.</string>
+    <string name="map_count">%1$d located of %2$d</string>
+    <string name="map_channel">ch %1$d</string>
+    <string name="map_attribution">Area data © OpenStreetMap contributors, GeoNames</string>
+    <string name="map_lac">LAC %1$s</string>
+
+    <string name="privacy_title">Before you start</string>
+    <string name="privacy_body">Signally reads nearby Wi-Fi networks and cell towers when you scan, locate, or turn on background logging.\n\n• Location — Android requires it to return scan results and to tag observations and your map position. It is read only while you use the app or while background logging is on.\n• Phone state — used to read cell-tower details. It is never used to identify you or make calls.\n\nEverything stays on this device. Signally has no INTERNET permission, no accounts, no analytics, and no trackers.\n\nTap Continue to review Android\'s permission prompts. Tap Not now to keep exploring the app; you can grant access later.</string>
+    <string name="privacy_continue">Continue</string>
+    <string name="privacy_not_now">Not now</string>
+    <string name="privacy_rationale_title">Permission needed</string>
+    <string name="privacy_rationale_body">Signally needs Location access to return Wi-Fi and cell scan results, tag observations, and show your position on the map. Nothing is sent off this device. Continue to review Android\'s permission prompt, or tap Not now and allow it later in Settings.</string>
+
+    <string name="bg_consent_title">Turn on background logging?</string>
+    <string name="bg_consent_body">Every 15 minutes Signally scans nearby Wi-Fi networks and cell towers, tags them with your device\'s location, and appends them to a log on this device (app storage → logs → survey-YYYYMMDD.jsonl).\n\nA persistent notification stays visible with a Stop button. Nothing is uploaded. Exporting the log shares it only with the app you choose.</string>
+    <string name="bg_consent_start">Start logging</string>
+
+    <string name="bg_title">Background logging</string>
+    <string name="bg_state_off">Off · every %1$d min when on</string>
+    <string name="bg_state_off_short">Off</string>
+    <string name="bg_state_on">On · every %1$d min · %2$d entries</string>
+    <string name="bg_channel_name">Background survey log</string>
+    <string name="bg_channel_description">Shows that Signally is logging surveys</string>
+    <string name="bg_notif_title">Signally background log</string>
+    <string name="bg_notif_starting">Starting…</string>
+    <string name="bg_notif_text">Logging every %1$d min · %2$d entries</string>
+    <string name="bg_notif_no_results">Last scan returned no observations</string>
+    <string name="bg_notif_location_off">Paused: location services are off</string>
+    <string name="bg_notif_stop">Stop</string>
+    <string name="bg_notification_denied">Notifications are disabled. Logging runs, but Android hides its notification.</string>
+
+    <string name="bg_view_log">View log</string>
+    <string name="log_header_title">Background log</string>
+    <string name="log_header_subtitle">Stored on this device</string>
+    <string name="log_share">Share</string>
+    <string name="log_share_chooser">Share background log</string>
+    <string name="log_count">%1$d entries · %2$s</string>
+    <string name="log_empty_title">No log entries yet</string>
+    <string name="log_empty_body">Turn on background logging. After the first scan, every entry appears here: network, vendor, signal strength, time and location.</string>
+    <string name="log_cell_title">Cell tower</string>
+    <string name="log_no_location">No location</string>
 </resources>

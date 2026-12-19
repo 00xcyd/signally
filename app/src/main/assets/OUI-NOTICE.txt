@@ -1,0 +1,4 @@
+oui.tsv.gz.bin contains a compact extract of the public IEEE Registration
+Authority OUI (MA-L) registry: https://standards-oui.ieee.org/oui/oui.csv
+Used for offline mapping of BSSID prefixes to registered organizations.
+The IEEE registry is a public directory of assigned MAC address blocks.
