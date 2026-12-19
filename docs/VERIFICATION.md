@@ -144,7 +144,7 @@ cell,2026-12-19T00:45:41Z,,,,,-109,,,620,1,60527,69611330,WCDMA,false,,,
 ## Publishing
 
 - Public repository: <https://github.com/00xcyd/signally>
-- Tag: `v1.0.0`
+- Tag: `v1.0.0` on release commit `c0331b23d77a18e8120b330ec4e462f5e6b1946b`
 - GitHub release: <https://github.com/00xcyd/signally/releases/tag/v1.0.0>
   with `signally-1.0.0.apk` and its SHA-256 checksum attached
 - `docs/fdroiddata-entry.yml` points at the GitHub repository and the `v1.0.0`
