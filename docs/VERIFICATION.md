@@ -264,3 +264,16 @@ the Sponsor link; it removes the Learn section.
   planned for 1.1.0 and are not claimed here.
 - The data table in `assets/areas.bin` is 320,136 bytes; `oui.tsv.gz.bin`
   remains 393,215 bytes. The release APK grew from 2.8 MB (1.0.0) to 3.5 MB.
+
+## v1.0.1 publishing
+
+- Release commit / tag target: `09cd309f9dc30c5290186b26d9bd668e5bf07422`
+  (tag `v1.0.1`)
+- GitHub release: <https://github.com/00xcyd/signally/releases/tag/v1.0.1>
+  with `signally-1.0.1.apk` (3,630,904 bytes) and
+  `signally-1.0.1.apk.sha256`
+- `docs/fdroiddata-entry.yml` updated to version 1.0.1 (`versionCode` 2),
+  commit `09cd309f9dc30c5290186b26d9bd668e5bf07422`, with AuthorName/AuthorEmail
+- GitHub repository description, homepage (GitHub Sponsors), and topics
+  refreshed; `.github/FUNDING.yml` added
+- IzzyOnDroid submission: pending (tracked separately from the GitHub release)
