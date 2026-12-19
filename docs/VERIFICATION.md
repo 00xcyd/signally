@@ -351,7 +351,14 @@ artwork on map pins, and numbered marker clusters.
   `ui-main.png`, `ui-cells.png`, `ui-map.png`, `ui-map-satellite.png`,
   `ui-map-terrain.png`.
 
-## Publishing (to be filled after push)
+## v1.1.0 publishing
 
-- Release tag target: `COMMIT_PLACEHOLDER`
-- GitHub release: `https://github.com/00xcyd/signally/releases/tag/v1.1.0`
+- Release commit / tag target: `3ab0a92bd98f798fd67e879513b791022fce53a2`
+  (tag `v1.1.0`)
+- GitHub release: <https://github.com/00xcyd/signally/releases/tag/v1.1.0>
+  with `signally-1.1.0.apk` (4,429,545 bytes) and
+  `signally-1.1.0.apk.sha256`
+- `docs/fdroiddata-entry.yml` updated to version 1.1.0 (`versionCode` 3),
+  commit `3ab0a92bd98f798fd67e879513b791022fce53a2`
+- IzzyOnDroid request text updated to 1.1.0 in `docs/izzyondroid-request.md`
+  (submission still pending: Codeberg credentials are not available here)
