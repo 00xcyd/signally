@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Signally</string>
+    <string name="app_tagline">Passive Wi-Fi &amp; cell survey</string>
+    <string name="badge_passive">PASSIVE</string>
+
+    <string name="scan_wifi">Scan Wi-Fi</string>
+    <string name="scan_cell">Scan cell</string>
+    <string name="export_csv">Export CSV</string>
+
+    <string name="status_ready">Ready to scan nearby networks and cells.</string>
+    <string name="status_permission_denied">Location permission is required to scan.</string>
+    <string name="status_location_off">Turn on location services to receive scan results.</string>
+    <string name="status_wifi_off">Wi-Fi is off. Turn it on to scan networks.</string>
+    <string name="status_scanning">Scanning…</string>
+    <string name="status_scanning_wifi">Scanning Wi-Fi networks…</string>
+    <string name="status_scanning_cell">Scanning cell towers…</string>
+    <string name="status_wifi_done">Wi-Fi scan complete: %1$d networks.</string>
+    <string name="status_cell_done">Cell scan complete: %1$d cells.</string>
+    <string name="status_done">Scan complete.</string>
+    <string name="status_done_wifi_off">Scan complete. Wi-Fi was off.</string>
+    <string name="status_done_location_off">Scan complete. Location services were off.</string>
+    <string name="status_demo">Demo data — no live scan.</string>
+
+    <string name="status_scan_failed">Scan failed. Try again.</string>
+
+    <string name="summary_wifi_label">Wi-Fi networks</string>
+    <string name="summary_cell_label">Cell towers</string>
+    <string name="summary_weak_label">Weak flags</string>
+    <string name="section_observations">Observations</string>
+    <string name="section_count">%1$d found</string>
+    <string name="empty_title">No observations yet</string>
+    <string name="empty_body">Tap Scan Wi-Fi or Scan cell to begin.</string>
+
+    <string name="learn_banner_title">Wi-Fi security, explained</string>
+    <string name="learn_banner_subtitle">Lessons, demos, and a router checklist</string>
+    <string name="learn_header_title">Learn</string>
+    <string name="learn_header_subtitle">Wi-Fi security, explained</string>
+    <string name="learn_back">Back</string>
+    <string name="learn_intro_title">How Wi-Fi security fails</string>
+    <string name="learn_intro_body">Most home networks are not broken by magic. They fail because an old setting is still switched on, a short passphrase is reused, or a convenience feature was never disabled. These short lessons explain the common weak spots and what to do about them.</string>
+    <string name="lesson_how_it_works">How it works</string>
+    <string name="lesson_why_it_is_weak">Why it is weak</string>
+    <string name="lesson_what_to_do">What to do</string>
+
+    <string name="lesson_wep_title">WEP encryption</string>
+    <string name="lesson_wep_summary">Old RC4 encryption with reused keys</string>
+    <string name="lesson_wep_severity">Broken</string>
+    <string name="lesson_wep_how">WEP encrypts traffic with RC4 using a short initialization vector (IV). The IV space is small, so keys repeat on busy networks.</string>
+    <string name="lesson_wep_why">Reused keystreams leak relationships between plaintext and ciphertext. Enough captured traffic is usually all it takes to recover the key. WEP offers no meaningful confidentiality today.</string>
+    <string name="lesson_wep_fix">Switch the access point to WPA2-AES or WPA3. If the router only supports WEP, replace the router.</string>
+
+    <string name="lesson_wps_title">WPS push-button and PIN</string>
+    <string name="lesson_wps_summary">Convenience feature with a small PIN space</string>
+    <string name="lesson_wps_severity">High risk</string>
+    <string name="lesson_wps_how">WPS lets a client join with an 8-digit PIN or a physical push button. The PIN space is 10^8, but the final digit is a checksum, leaving about 10^7 real candidates.</string>
+    <string name="lesson_wps_why">Some routers use weak PIN generation or allow unlimited attempts. Older implementations can expose enough of the exchange to test PINs offline. WPS is often left on long after setup.</string>
+    <string name="lesson_wps_fix">Disable WPS in the router admin page and update the firmware. If you must use it, prefer the physical push button and turn WPS back off afterwards. Signally flags WPS in the scan list so you can verify.</string>
+
+    <string name="lesson_tkip_title">TKIP cipher</string>
+    <string name="lesson_tkip_summary">A WEP-era stopgap that is still enabled</string>
+    <string name="lesson_tkip_severity">Deprecated</string>
+    <string name="lesson_tkip_how">TKIP was designed as a firmware upgrade for WEP-era hardware. It still uses RC4, with per-packet key mixing and a message integrity check added on top.</string>
+    <string name="lesson_tkip_why">TKIP has known cryptographic weaknesses and is deprecated by the Wi-Fi Alliance. It limits throughput and is not allowed in WPA3 or WPA2-only modes. Seeing TKIP usually means old firmware or a mixed-mode default.</string>
+    <string name="lesson_tkip_fix">Use AES-CCMP with WPA2, or GCMP with WPA3. Set the access point to WPA2/WPA3-only and turn off TKIP mixed mode.</string>
+
+    <string name="lesson_open_title">Open networks</string>
+    <string name="lesson_open_summary">No encryption and no real authentication</string>
+    <string name="lesson_open_severity">No encryption</string>
+    <string name="lesson_open_how">An open network accepts any client and sends traffic without link-layer encryption. Anyone in range can read unprotected traffic and join the network.</string>
+    <string name="lesson_open_why">A familiar name such as “Free Wi-Fi” is easy to imitate. On a rogue access point, unencrypted HTTP, DNS, and some app traffic can be observed or modified. Captive portals add another place to enter credentials.</string>
+    <string name="lesson_open_fix">Avoid open Wi-Fi for accounts, banking, or work. Use HTTPS and a trusted VPN, and confirm the network name with staff. On your own network, enable WPA2-AES or WPA3.</string>
+
+    <string name="lesson_wpa3_title">WPA3 and passphrases</string>
+    <string name="lesson_wpa3_summary">The current standard, and the part people skip</string>
+    <string name="lesson_wpa3_severity">Best practice</string>
+    <string name="lesson_wpa3_how">WPA3 uses SAE (Simultaneous Authentication of Equals), a password-authenticated key exchange. It replaces the WPA2 handshake that can be captured and guessed offline.</string>
+    <string name="lesson_wpa3_why">WPA3 resists offline dictionary attacks, but a weak passphrase can still be guessed online. Mixed WPA2/WPA3 mode keeps older clients working, which can leave the WPA2 path available.</string>
+    <string name="lesson_wpa3_fix">Use WPA3 if every device supports it, otherwise WPA2-AES with a long random passphrase of 12 or more characters. Update router firmware and keep WPS off.</string>
+
+    <string name="demo_wps_title">WPS PIN keyspace</string>
+    <string name="demo_wps_body">A WPS PIN has 8 digits, but the final digit is a checksum. That leaves about 10 million real guesses. Move the slider to see how long a search would take at different speeds.</string>
+    <string name="demo_wps_speed_label">Attempts per second</string>
+    <string name="demo_wps_result">At %1$d attempts/sec: about %2$s.</string>
+    <string name="demo_wps_keyspace">Effective PIN space: 10,000,000</string>
+    <string name="demo_wps_note">Pure math demo. Signally does not send WPS attempts or test PINs.</string>
+
+    <string name="demo_dict_title">Why passphrases matter</string>
+    <string name="demo_dict_body">This demo runs PBKDF2 against a synthetic handshake for a made-up network, DemoLab. It tries a fixed built-in word list. Nothing is captured or sent.</string>
+    <string name="demo_dict_run">Run offline demo</string>
+    <string name="demo_dict_running">Trying candidates…</string>
+    <string name="demo_dict_result_found">Found “%1$s” after %2$d candidates in %3$d ms. A longer random passphrase would make this search infeasible.</string>
+    <string name="demo_dict_result_none">No candidate matched after %1$d attempts.</string>
+    <string name="demo_dict_note">Fixed toy example. The app cannot import real handshakes or accept a target hash.</string>
+
+    <string name="checklist_title">Harden your own router</string>
+    <string name="checklist_subtitle">Tick what you have already done. Stored only on this device.</string>
+    <string name="checklist_wpa3">WPA2-AES or WPA3 enabled</string>
+    <string name="checklist_wps_off">WPS turned off</string>
+    <string name="checklist_tkip_off">TKIP and mixed mode disabled</string>
+    <string name="checklist_password">Long, random Wi-Fi passphrase</string>
+    <string name="checklist_firmware">Router firmware is up to date</string>
+    <string name="checklist_guest">Guest network isolated from your devices</string>
+    <string name="checklist_progress">%1$d of %2$d done</string>
+
+    <string name="learn_disclaimer">Signally is passive by design. It never captures handshakes, tests PINs, or connects to networks. Practice only on equipment you own.</string>
+
+    <string name="duration_seconds">%1$.1f seconds</string>
+    <string name="duration_minutes">%1$.1f minutes</string>
+    <string name="duration_hours">%1$.1f hours</string>
+    <string name="duration_days">%1$.1f days</string>
+
+    <string name="chip_registered">Registered</string>
+    <string name="chip_neighbor">Neighbor</string>
+    <string name="ssid_hidden">Hidden network</string>
+    <string name="info_unavailable">—</string>
+    <string name="info_none">None</string>
+    <string name="label_ssid">SSID</string>
+    <string name="label_bssid">BSSID</string>
+    <string name="label_channel">Channel</string>
+    <string name="label_frequency">Frequency</string>
+    <string name="label_rssi">Signal</string>
+    <string name="label_security">Security</string>
+    <string name="label_flags">Flags</string>
+    <string name="label_network">Network</string>
+    <string name="label_mcc_mnc">MCC / MNC</string>
+    <string name="label_lac_tac">LAC / TAC</string>
+    <string name="label_cid_pci">Cell / PCI</string>
+    <string name="label_state">State</string>
+    <string name="label_observed">Observed</string>
+    <string name="label_location">Location</string>
+    <string name="state_registered">Registered</string>
+    <string name="state_neighbor">Neighbor</string>
+    <string name="expand_details">Expand details</string>
+    <string name="collapse_details">Collapse details</string>
+    <string name="quality_excellent">Excellent</string>
+    <string name="quality_good">Good</string>
+    <string name="quality_fair">Fair</string>
+    <string name="quality_weak">Weak</string>
+    <string name="signal_dbm">%1$d dBm</string>
+    <string name="channel_frequency">%1$d · %2$d MHz</string>
+    <string name="mcc_mnc">%1$s / %2$s</string>
+    <string name="location_format">%1$.5f, %2$.5f · ±%3$.0f m</string>
+    <string name="location_format_no_accuracy">%1$.5f, %2$.5f</string>
+    <string name="nothing_to_export">Nothing to export yet.</string>
+    <string name="share_csv">Share CSV</string>
+</resources>

@@ -1,0 +1,13 @@
+Signally is a passive radio survey and Wi-Fi security learning tool for Android. It lists nearby Wi-Fi networks and cell towers, flags weak configurations, and exports the observations as CSV for analysis or mapping.
+
+Wi-Fi observations include SSID, BSSID, channel, frequency, signal strength, and the advertised security capabilities. Signally flags open networks, WEP, WPS, and TKIP so you can see which access points are using outdated settings. Tap any observation card to expand its full details, including location and timestamp.
+
+Cell observations include network type, MCC/MNC, LAC/TAC, cell identity or PCI, and signal strength where the device and network expose them. Dual-SIM and 5G NR data appear on devices that support them. While a scan runs, animated rings, a progress bar, and pulsing controls show that scanning is in progress.
+
+The built-in Learn section explains common Wi-Fi weak spots in short illustrated lessons: WEP, WPS, TKIP, open networks, and WPA3 with strong passphrases. It includes a pure-math WPS keyspace demo, a fixed offline PBKDF2 dictionary demo on synthetic data, and a local router-hardening checklist. The demos never accept captured handshakes or target hashes.
+
+Everything is stored locally. The app has no internet permission, no analytics, and no trackers. Use the Export button to share the CSV with any app on the device.
+
+Android requires location permission for Wi-Fi and cell scan results, even though Signally does not use a map or upload your location. Location services must also be enabled. The app reads the last known location only to tag each observation with coordinates; it does not request continuous location updates.
+
+Signally is a survey and education tool, not an attack tool. It does not connect to networks, capture handshakes, crack passwords, test WPS PINs, or attempt to recover credentials. Use it on networks and devices you are authorized to assess.

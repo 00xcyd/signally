@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0F766E</color>
+    <color name="brand_dark">#134E4A</color>
+    <color name="brand_accent">#2DD4BF</color>
+
+    <color name="surface">#F1F5F9</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#0F172A</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_tertiary">#94A3B8</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="expanded_panel">#F8FAFC</color>
+
+    <color name="wifi_icon_bg">#CCFBF1</color>
+    <color name="wifi_icon_tint">#0F766E</color>
+    <color name="cell_icon_bg">#DBEAFE</color>
+    <color name="cell_icon_tint">#1D4ED8</color>
+
+    <color name="icon_good_bg">#DCFCE7</color>
+    <color name="icon_good_tint">#166534</color>
+    <color name="icon_warn_bg">#FEF3C7</color>
+    <color name="icon_warn_tint">#B45309</color>
+    <color name="icon_bad_bg">#FEE2E2</color>
+    <color name="icon_bad_tint">#B91C1C</color>
+    <color name="icon_neutral_bg">#E2E8F0</color>
+    <color name="icon_neutral_tint">#475569</color>
+
+    <color name="chip_good_bg">#DCFCE7</color>
+    <color name="chip_good_text">#166534</color>
+    <color name="chip_cell_bg">#DBEAFE</color>
+    <color name="chip_cell_text">#1E40AF</color>
+    <color name="chip_warn_bg">#FEF3C7</color>
+    <color name="chip_warn_text">#B45309</color>
+    <color name="chip_bad_bg">#FEE2E2</color>
+    <color name="chip_bad_text">#B91C1C</color>
+    <color name="chip_neutral_bg">#E2E8F0</color>
+    <color name="chip_neutral_text">#475569</color>
+
+    <color name="header_watermark">#1FFFFFFF</color>
+    <color name="header_text_secondary">#CCFFFFFF</color>
+    <color name="status_dot">#5EEAD4</color>
+    <color name="white">#FFFFFF</color>
+    <color name="launcher_background_start">#0F766E</color>
+    <color name="launcher_background_end">#0B3B38</color>
+</resources>

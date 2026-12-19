@@ -1,0 +1,31 @@
+# Template for metadata/org.signalscout.app.yml in a fork of
+# https://gitlab.com/fdroid/fdroiddata
+#
+# The app is published at https://github.com/00xcyd/signally.
+# `commit` must be the full 40-character commit hash of the release, not a tag.
+# Run `fdroid lint org.signalscout.app` after copying this file into the
+# fdroiddata checkout.
+
+Categories:
+  - System
+License: GPL-3.0-or-later
+SourceCode: https://github.com/00xcyd/signally
+IssueTracker: https://github.com/00xcyd/signally/issues
+Changelog: https://github.com/00xcyd/signally/releases
+AutoName: Signally
+
+RepoType: git
+Repo: https://github.com/00xcyd/signally.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: <FULL_40_CHARACTER_COMMIT_HASH>
+    # settings.gradle.kts is at the repository root.
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

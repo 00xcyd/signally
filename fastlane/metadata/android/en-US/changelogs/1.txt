@@ -1,0 +1,1 @@
+Initial release: redesigned teal UI with expandable observation cards, animated scan progress, passive Wi-Fi and cell tower scanning, weak-configuration flags, CSV export, and a built-in Learn section with lessons, offline demos, and a router checklist.
