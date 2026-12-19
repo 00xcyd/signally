@@ -1,0 +1,9 @@
+Version 1.1.0
+
+• Interactive offline map with 2D, 3D, Satellite and Terrain views
+• 3D perspective map with two-finger rotation, horizon grid and 3D pins
+• Satellite view: bundled NASA Blue Marble world imagery + NASA Landsat Lagos mosaic
+• Terrain view: bundled NASA ASTER shaded relief (world + Lagos mosaic)
+• Device images on map pins: generic router, Huawei router, ZTE router, cell tower
+• Numbered clusters when pins overlap; tap a cluster to zoom in
+• Attribution for imagery and area data in the map card

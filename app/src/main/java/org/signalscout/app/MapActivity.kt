@@ -11,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,7 +30,11 @@ class MapActivity : AppCompatActivity() {
     private lateinit var selectionBody: TextView
     private lateinit var selectionChevron: ImageView
     private lateinit var selectionDetails: LinearLayout
+    private lateinit var mapAttribution: TextView
     private lateinit var scanner: SignalScanner
+
+    private val modeChips = mutableListOf<Pair<SurveyMapView.MapMode, TextView>>()
+    private var currentMode = SurveyMapView.MapMode.TWO_D
 
     private var selected: Observation? = null
     private var selectionExpanded = false
@@ -52,6 +57,15 @@ class MapActivity : AppCompatActivity() {
         selectionBody = findViewById(R.id.map_selection_body)
         selectionChevron = findViewById(R.id.map_selection_chevron)
         selectionDetails = findViewById(R.id.map_selection_details)
+        mapAttribution = findViewById(R.id.map_attribution)
+
+        modeChips += SurveyMapView.MapMode.TWO_D to findViewById(R.id.map_mode_2d)
+        modeChips += SurveyMapView.MapMode.THREE_D to findViewById(R.id.map_mode_3d)
+        modeChips += SurveyMapView.MapMode.SATELLITE to findViewById(R.id.map_mode_satellite)
+        modeChips += SurveyMapView.MapMode.TERRAIN to findViewById(R.id.map_mode_terrain)
+        modeChips.forEach { (mode, chip) ->
+            chip.setOnClickListener { selectMapMode(mode) }
+        }
 
         mapView.setObservations(ObservationStore.items)
         mapView.onSelectionChanged = { observation ->
@@ -80,11 +94,40 @@ class MapActivity : AppCompatActivity() {
             }
         }
 
+        selectMapMode(SurveyMapView.MapMode.TWO_D)
         refreshUi()
         lifecycleScope.launch {
-            withContext(Dispatchers.IO) { AreaLookup.load(applicationContext) }
+            withContext(Dispatchers.IO) {
+                OuiDatabase.load(applicationContext)
+                AreaLookup.load(applicationContext)
+            }
             refreshUi()
         }
+    }
+
+    private fun selectMapMode(newMode: SurveyMapView.MapMode) {
+        currentMode = newMode
+        mapView.setMode(newMode)
+        modeChips.forEach { (mode, chip) ->
+            val active = mode == newMode
+            chip.setBackgroundResource(
+                if (active) R.drawable.bg_pill_primary else R.drawable.bg_pill_outline
+            )
+            chip.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (active) R.color.primary_foreground else R.color.ink
+                )
+            )
+        }
+        mapAttribution.setText(
+            when (newMode) {
+                SurveyMapView.MapMode.SATELLITE -> R.string.map_attr_satellite
+                SurveyMapView.MapMode.TERRAIN,
+                SurveyMapView.MapMode.THREE_D -> R.string.map_attr_terrain
+                else -> R.string.map_attribution
+            }
+        )
     }
 
     override fun onResume() {

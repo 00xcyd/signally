@@ -21,14 +21,14 @@ RepoType: git
 Repo: https://github.com/00xcyd/signally.git
 
 Builds:
-  - versionName: 1.0.1
-    versionCode: 2
-    commit: 09cd309f9dc30c5290186b26d9bd668e5bf07422
+  - versionName: 1.1.0
+    versionCode: 3
+    commit: PENDING_RELEASE_COMMIT
     # settings.gradle.kts is at the repository root.
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.1
-CurrentVersionCode: 2
+CurrentVersion: 1.1.0
+CurrentVersionCode: 3

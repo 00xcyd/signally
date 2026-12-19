@@ -60,9 +60,12 @@ export the survey.
 - Cell area labels: each located cell shows an area such as "Near Ikeja City
   Mall, Lagos" or "Near Shomolu, Lagos" from a bundled offline
   OpenStreetMap/GeoNames landmark/neighbourhood/city table (13,480 entries).
-- Offline map: local canvas plot with grid, scale bar, accuracy circles,
-  pan/pinch/double-tap zoom, and a "You" marker from a fresh location fix. Tap
-  a pin for a summary card; tap the card to expand full details including Area.
+- Offline map with 2D, 3D, Satellite and Terrain views. 2D is a clean
+  coordinate grid; 3D is a perspective view with horizon, grid, 3D pins and
+  two-finger rotation; Satellite uses bundled NASA Blue Marble + NASA Landsat
+  Lagos mosaic; Terrain uses NASA ASTER shaded relief. Pins show device
+  artwork (generic router, Huawei, ZTE or cell tower), overlapping pins cluster
+  and zoom in when tapped, and tapping a pin opens an expandable detail card.
 - Exports: CSV (with vendor), GeoJSON, KML, and background log JSONL through
   Android's share sheet.
 - Background logging (opt-in): scans every 15 minutes, appends to a daily JSONL
@@ -78,11 +81,12 @@ export the survey.
 - Strictly passive: it does not connect to networks, capture handshakes, crack
   passwords, test WPS PINs, or probe routers.
 
-Version 1.0.1 (versionCode 2), minSdk 23, targetSdk 34. Tested on Android 8.1
-(API 27, armeabi-v7a) and built for current Android releases.
+Version 1.1.0 (versionCode 3), minSdk 23, targetSdk 34. Tested on Android 8.1
+(API 27, armeabi-v7a) and built for current Android releases. All map imagery
+is bundled in the APK (NASA public-domain imagery via GIBS) and rendered locally; no network requests are made.
 
 Fastlane metadata is in `fastlane/metadata/android/en-US/` (title, short and
-full descriptions, changelog `2.txt` for versionCode 2, 512×512 icon, four
+full descriptions, changelog `3.txt` for versionCode 3, 512×512 icon, five
 800×1187 phone screenshots).
 
 **Build instructions**
@@ -98,8 +102,8 @@ export ANDROID_HOME=/path/to/android-sdk   # platform 34, build-tools 34.0.0
 
 Standard Gradle Android project (AGP 8.5.2, Kotlin 1.9.24, Gradle 8.9); no
 flavors, no submodules, no custom build steps. The signed APK is attached to
-tagged GitHub releases: <https://github.com/00xcyd/signally/releases/tag/v1.0.1>
-(`signally-1.0.1.apk`, 3.5 MB; `versionName` 1.0.1, `versionCode` 2).
+tagged GitHub releases: <https://github.com/00xcyd/signally/releases/tag/v1.1.0>
+(`signally-1.1.0.apk`, 4.2 MB; `versionName` 1.1.0, `versionCode` 3).
 
 ## AI Tools Usage
 

@@ -37,6 +37,13 @@ you choose to share them through Android's share sheet (for example, to a mail
 or cloud app you pick). Uninstalling the app or clearing its storage removes
 the files.
 
+## Bundled map imagery
+
+The satellite and terrain views use map imagery bundled inside the APK:
+NASA Blue Marble Next Generation and NASA Landsat WELD regional mosaic (Lagos)
+and NASA ASTER GDEM shaded relief. They are drawn locally; no map tiles are
+requested from the network. Device marker artwork is original local artwork.
+
 ## Permissions
 
 | Permission | Purpose |

@@ -3,6 +3,41 @@
 All notable changes to Signally are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-19
+
+Interactive multi-view offline map and device artwork. `versionCode` 3,
+`minSdk` 23, `targetSdk` 34.
+
+### Added
+
+- **Map view modes** — 2D, 3D, Satellite and Terrain pills on the map screen.
+  - **2D**: ARTEX-light mercator coordinate grid with smooth pan, pinch zoom
+    and double-tap zoom.
+  - **3D**: perspective-tilted ground plane with vanishing horizon, projected
+    grid, accuracy ellipses and 3D pins; two-finger rotation adjusts bearing.
+    A compass shows north.
+  - **Satellite**: bundled NASA Blue Marble world imagery and a higher-detail
+    NASA Landsat WELD mosaic for the Lagos region (public domain, via NASA
+    GIBS).
+  - **Terrain**: bundled NASA ASTER GDEM shaded relief (world + Lagos mosaic).
+- **Device artwork on map pins** — Wi-Fi pins show a router image selected from
+  the OUI vendor (generic router, Huawei, or ZTE); cell pins show a cell tower.
+- **Marker clustering** — overlapping pins collapse into a numbered cluster
+  bubble; tapping a cluster zooms in.
+- **Map attribution** — imagery/relief credits plus OpenStreetMap/GeoNames area
+  credits on the map card, updated per mode; bundled notices in
+  `assets/IMAGERY-NOTICE.txt` and `assets/AREA-NOTICE.txt`.
+- **Regional auto-zoom** for satellite and terrain views, with a minimum
+  6 km span so the bundled imagery stays meaningful around Lagos; Fit frames
+  the survey points at 12 km in raster modes.
+
+### Changed
+
+- Map projection moved to Web Mercator so grid, accuracy circles, raster
+  imagery and 3D projection share one coordinate model.
+- Map mode switches preserve the camera; switching back to 2D/3D from a
+  regional raster view refits to the observations.
+
 ## [1.0.1] - 2026-12-19
 
 A major feature and redesign release. `versionCode` 2, `minSdk` 23,
@@ -63,5 +98,6 @@ Initial release: teal UI with expandable observation cards, animated scan
 progress, passive Wi-Fi and cell-tower scanning, weak-configuration flags, CSV
 export, and a built-in Learn section.
 
+[1.1.0]: https://github.com/00xcyd/signally/releases/tag/v1.1.0
 [1.0.1]: https://github.com/00xcyd/signally/releases/tag/v1.0.1
 [1.0.0]: https://github.com/00xcyd/signally/releases/tag/v1.0.0

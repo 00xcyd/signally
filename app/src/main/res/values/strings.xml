@@ -89,7 +89,7 @@
 
     <string name="map_tile">Map</string>
     <string name="map_header_title">Map</string>
-    <string name="map_header_subtitle">Offline plot · no tiles</string>
+    <string name="map_header_subtitle">Offline · 2D, 3D, satellite &amp; terrain</string>
     <string name="map_fit">Fit</string>
     <string name="map_locate">Locate</string>
     <string name="map_you">You</string>
@@ -97,7 +97,7 @@
     <string name="map_legend_cell">Cell</string>
     <string name="map_legend_you">You</string>
     <string name="map_hint_title">Tap a marker</string>
-    <string name="map_hint_body">Pan to move, pinch to zoom, double-tap to zoom in. Tap a pin for its summary, then tap the card to expand full details.</string>
+    <string name="map_hint_body">Pan to move, pinch to zoom, double-tap to zoom in. Tap a pin for its summary, then tap the card to expand details. Tap a numbered cluster to zoom in; in 3D drag with two fingers to rotate.</string>
     <string name="map_locating_title">Finding your location…</string>
     <string name="map_locating_body">Requesting a location fix so the map can place your scans. Location stays on this device. You can still browse existing pins.</string>
     <string name="map_permission_title">Location access needed</string>
@@ -112,6 +112,12 @@
     <string name="map_count">%1$d located of %2$d</string>
     <string name="map_channel">ch %1$d</string>
     <string name="map_attribution">Area data © OpenStreetMap contributors, GeoNames</string>
+    <string name="map_attr_satellite">Imagery: NASA Blue Marble + Landsat (GIBS) · Areas © OSM contributors, GeoNames</string>
+    <string name="map_attr_terrain">Relief: NASA ASTER GDEM (GIBS) · Areas © OSM contributors, GeoNames</string>
+    <string name="map_mode_2d">2D</string>
+    <string name="map_mode_3d">3D</string>
+    <string name="map_mode_satellite">Satellite</string>
+    <string name="map_mode_terrain">Terrain</string>
     <string name="map_lac">LAC %1$s</string>
 
     <string name="privacy_title">Before you start</string>

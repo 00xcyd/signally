@@ -71,22 +71,44 @@ have no area.
 
 ## Offline map
 
-The map is drawn on a local canvas — there is no tile server and no network
-access.
+The map is rendered entirely on-device — there is no tile server and no network
+access. Choose a view with the pills below the map header:
 
-- Drag to pan, pinch to zoom, double-tap to zoom in, and use **Fit** to frame
-  all located observations and your position.
+- **2D** — coordinate grid with pan, pinch zoom, double-tap zoom and **Fit**.
+- **3D** — perspective view with a tilted horizon, projected grid and 3D pins.
+  Drag with one finger to pan, pinch to zoom, and twist with two fingers to
+  rotate; the compass shows north.
+- **Satellite** — bundled NASA Blue Marble world imagery plus a NASA Landsat
+  mosaic for the Lagos region. Entering the mode zooms out to a regional view
+  (about 28 km across) so the imagery is visible; pinch to zoom in (down to a
+  6 km span) or out for wider context.
+- **Terrain** — bundled NASA ASTER GDEM shaded relief (world + Lagos mosaic)
+  with the same regional zoom behaviour.
+
+Map controls and pins:
+
 - **Locate** asks the device for a fresh location fix. Opening the map does the
   same automatically and gives up after 20 seconds; tapping Locate waits up to
   60 seconds. A fix up to 5 minutes old is reused immediately.
-- **You** is the device's own position with an accuracy circle. Wi-Fi markers
-  are violet, cell markers are blue; observations without coordinates stay off
-  the map but remain in the list.
-- Tap a marker to select it. The bottom card shows a short summary (vendor,
-  BSSID, channel, security, signal, coordinates for Wi-Fi; carrier codes, LAC,
+- **You** is the device's own position with an accuracy circle. Wi-Fi pins show
+  a router image (generic router, Huawei or ZTE chosen from the vendor lookup);
+  cell pins show a cell tower. Observations without coordinates stay off the
+  map but remain in the list.
+- When pins overlap (for example at regional satellite/terrain zoom), they
+  collapse into a black numbered bubble. Tap the bubble to zoom in.
+- Tap a pin to select it. The bottom card shows a short summary (vendor, BSSID,
+  channel, security, signal, coordinates for Wi-Fi; area, carrier codes, LAC,
   signal, coordinates for cells). Tap the card (or its chevron) to expand the
   full details — SSID, BSSID, vendor, channel/frequency, signal, security,
-  flags, location with accuracy, and timestamp. Tap again to collapse.
+  flags, location with accuracy, timestamp; cells add **Area**, MCC/MNC,
+  LAC/TAC, cell/PCI and state. Tap again to collapse.
+- The bottom of the card shows the data credits for the active view (NASA
+  GIBS imagery/relief; OpenStreetMap contributors and GeoNames for area labels).
+
+Bundled imagery coverage: the world rasters are low-resolution overviews;
+higher-detail mosaics (NASA Landsat true colour and ASTER shaded relief) cover
+the Lagos region (approximately 2.72°E–4.04°E, 6.14°N–7.01°N). Outside that
+region, satellite and terrain show the world overview.
 
 If no fix is available the map shows a no-fix message and existing located pins
 still display. Readings scanned without a fix are never pinned to a guessed

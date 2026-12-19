@@ -277,3 +277,81 @@ the Sponsor link; it removes the Learn section.
 - GitHub repository description, homepage (GitHub Sponsors), and topics
   refreshed; `.github/FUNDING.yml` added
 - IzzyOnDroid submission: pending — the tracker moved to Codeberg (no credentials in this environment); ready-to-paste request is in `docs/izzyondroid-request.md` with the link to open it
+
+---
+
+# v1.1.0 verification (2026-12-19)
+
+Version 1.1.0 (`versionCode` 3), `minSdk` 23, `targetSdk` 34. Adds the
+interactive multi-view offline map (2D, 3D, Satellite, Terrain), device
+artwork on map pins, and numbered marker clusters.
+
+## Build and artifact
+
+- `./gradlew clean assembleRelease lintDebug` — `BUILD SUCCESSFUL`, 0 lint
+  errors/fatals.
+- Release APK: 4,429,545 bytes (4.2 MB); v1 (JAR) and v2 signatures verified;
+  same signer certificate SHA-256
+  `4031ccc90b69b1d53b13b8686f242ea16189aea76b0a4be1f0cf74bb239703bb`.
+- SHA-256 of `signally-1.1.0.apk`:
+  `a076659e96b35b11c6da0ab6c827d35fddfc9905f93ed1f7f12558d87d5efd7e`.
+- `aapt2 dump badging`: `versionCode='3' versionName='1.1.0'`; no `INTERNET`
+  permission.
+- Clean release APK installed on the `NoteBook10Pro` (Android 8.1, API 27,
+  `armeabi-v7a`); in-app privacy notice shown, location + phone-state
+  permissions granted through Android's prompts, demo mode loaded, no crash in
+  logcat.
+
+## Map verification (demo data, 5 synthetic observations)
+
+- **2D** — Web Mercator grid and labels, WiFi/cell device badges, accuracy
+  circles, scale bar, Fit. Two nearby cells merge into a cluster bubble `2`;
+  single taps select markers and the card expands/collapses as before.
+- **3D** — perspective ground plane with horizon, converging grid, accuracy
+  ellipses, 3D pins (device artwork in heads), north compass, tilt 54° and
+  bearing -24°. Two-finger rotation changes bearing and pinch zooms (code path
+  implemented; scripted two-finger gestures were not injected via adb — manual
+  gesture check recommended). Tapping pins in 3D hit-tests the pin head.
+- **Satellite** — entering the mode auto-frames a 28 km span around the
+  observations: the bundled NASA Landsat z12 Lagos mosaic displays the lagoon,
+  coast and city texture, with a numbered cluster bubble `5` for the overlapped
+  demo points and the imagery attribution line. Tapping the cluster zoomed in
+  2.2x (to 12.7 km) as designed; zoom-in is capped at a 6 km span.
+- **Terrain** — same regional framing with the NASA ASTER GDEM shaded-relief
+  mosaic (coast/relief visible) and relief attribution; zooming in shows the
+  expected mosaic softness.
+- **Switching back to 2D** — after the auto-regional raster view, switching to
+  2D refits the survey points and markers/device icons are shown individually
+  or clustered as needed.
+- **Device artwork** — bundled original artwork: generic router (Cisco,
+  TP-Link, unknown), Huawei router (HUAWEI vendors), ZTE router (ZTE vendors),
+  cell tower for cells. Demo `Cafe Guest`/`HomeNet` show generic routers,
+  `Open Plaza` shows the Huawei router, cells show towers, inside circular
+  badges with kind-colored rings.
+- **Clusters** — overlapping pins collapse to a black count bubble; tapping
+  zooms in. Verified in Satellite/Terrain (count 5) and 2D (count 2).
+
+## Design and data notes
+
+- New assets: `sat_world.jpg` (1024², NASA Blue Marble), `sat_lagos.jpg`
+  (1536×1024, Landsat WELD annual z12), `terrain_world.jpg` (1024², ASTER
+  shaded relief), `terrain_lagos.jpg` (1536×1024, ASTER z12), device icons
+  (`dev_*.png`, 96²). Total bundled map assets ≈ 0.76 MB; release APK grew from
+  3.5 MB to 4.2 MB.
+- Raster bounds for the Lagos mosaic: 2.7246°E–4.0430°E, 6.1406°N–7.0137°N
+  (Web Mercator z12 tiles x 2079..2093, y 1968..1977).
+- The world rasters are low-resolution overviews; detailed imagery/relief is
+  bundled only for the Lagos region. The Atlas (Rust/PMTiles/HTTP) stack is not
+  embedded because the app has no `INTERNET` permission and no server; local
+  map-pack import / Atlas-style vector tiles remain on the roadmap.
+- Attribution: `assets/IMAGERY-NOTICE.txt` (NASA GIBS sources) and
+  `assets/AREA-NOTICE.txt` (OSM/GeoNames); shown in the map card per mode.
+- Refreshed screenshots: `fastlane/.../phoneScreenshots/1.png`–`5.png`
+  (main, cells with area label, 3D map, Satellite, Terrain); docs
+  `ui-main.png`, `ui-cells.png`, `ui-map.png`, `ui-map-satellite.png`,
+  `ui-map-terrain.png`.
+
+## Publishing (to be filled after push)
+
+- Release tag target: `COMMIT_PLACEHOLDER`
+- GitHub release: `https://github.com/00xcyd/signally/releases/tag/v1.1.0`

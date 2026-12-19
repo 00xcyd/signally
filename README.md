@@ -10,7 +10,11 @@ trackers.
 
 ![Signally cell towers with area labels](docs/ui-cells.png)
 
-![Signally offline map](docs/ui-map.png)
+![Signally 3D map](docs/ui-map.png)
+
+![Signally satellite map](docs/ui-map-satellite.png)
+
+![Signally terrain map](docs/ui-map-terrain.png)
 
 Tested on a `NoteBook10Pro` tablet running Android 8.1 (API 27, `armeabi-v7a`,
 2 GB RAM) and built with `minSdk 23` / `targetSdk 34`, so it also runs on
@@ -41,10 +45,22 @@ current Android releases.
   logs.
 - **Expandable observation cards** — tap a card for every available field,
   including the vendor, coordinates, accuracy, and timestamp.
-- **Offline map** — a local canvas plot of located observations with a
-  coordinate grid, scale bar, accuracy circles, pan/zoom/pinch gestures, and a
-  "You" marker for the device's own location. Tap a pin for a summary card; tap
-  the card to expand its full details, including the area label.
+- **Interactive offline map with 2D, 3D, satellite and terrain views** — all
+  rendered on-device with no tile server and no network access:
+  - **2D** — ARTEX-light coordinate grid with pan, pinch zoom and double-tap
+    zoom.
+  - **3D** — perspective tilt with a vanishing horizon, grid and 3D device
+    pins; drag with two fingers to rotate.
+  - **Satellite** — bundled NASA Blue Marble world imagery plus a NASA Landsat
+    mosaic for the Lagos region.
+  - **Terrain** — bundled NASA ASTER shaded relief (world + Lagos mosaic).
+  - Pins show device artwork (generic router, Huawei router, ZTE router or cell
+    tower) chosen from the OUI vendor; overlapping pins form a numbered cluster
+    that zooms in when tapped. A "You" marker shows the device's own location.
+    Tap a pin for a summary card; tap the card to expand full details,
+    including the area label and attribution.
+  - Imagery and area data are bundled assets (NASA public-domain imagery,
+    OpenStreetMap/GeoNames areas); attribution is shown on the map card.
 - **Exports** — CSV (includes the vendor column), GeoJSON, KML, and the
   background log as JSONL, shared through Android's share sheet.
 - **Background logging** — an opt-in foreground service logs a scan every 15
@@ -132,9 +148,9 @@ written to `/sdcard/Android/data/org.signalscout.app/files/logs/`.
 
 ## Roadmap
 
-- Offline interactive basemap views (2D, 3D, satellite, terrain) using local
-  map packs, with no network permission or connection.
-- Device icons per vendor on the map.
+- User-importable offline map packs (MBTiles / PMTiles) and Atlas-style vector
+  tiles rendered locally, with no network permission or connection.
+- Higher-detail bundled imagery for regions beyond Lagos.
 - Opt-in upload to OpenCellID, BeaconDB, or WiGLE with the user's own key.
 
 ## License
